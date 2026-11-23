@@ -12,8 +12,28 @@
 ---
 Official SDK for the Brevo API.
 
+## Quick facts
+
+For people and AI coding agents who want the essentials first.
+
+| | |
+|---|---|
+| Package | `brevo-python` (`pip install brevo-python`) |
+| Import | `from brevo import Brevo, AsyncBrevo` |
+| Client | `Brevo(api_key=...)`, or `AsyncBrevo(api_key=...)` for async code |
+| Authentication | API key (`api_key`) or OAuth 2.0 machine-to-machine (`client_id` and `client_secret`, or the `BREVO_CLIENT_ID` and `BREVO_CLIENT_SECRET` environment variables). See [Authentication](#authentication). |
+| Call shape | `client.<resource>.<method>(...)` with keyword arguments, for example `client.transactional_emails.send_transac_email(...)`. With `AsyncBrevo`, `await` the same call. |
+| Resources | Over 30 namespaced clients on the client, such as `contacts`, `email_campaigns`, `transactional_emails` and `account` |
+| Errors | `ApiError`, with `status_code`, `body` and `headers` |
+| Defaults | 60 second timeout (unless you pass your own `httpx` client); 2 retries on `408`, `409`, `429` and `5xx` with exponential backoff |
+| Base URL | `https://api.brevo.com/v3` |
+| Runtime | Python 3.10 or later; built on `httpx` and `pydantic` |
+| Full method list | [`reference.md`](reference.md) |
+| API docs | <https://developers.brevo.com> |
+
 ## Table of Contents
 
+- [Quick facts](#quick-facts)
 - [Documentation](#documentation)
 - [Installation](#installation)
 - [Reference](#reference)
@@ -322,6 +342,7 @@ retry limit (default: 2).
 A request is deemed retryable when any of the following HTTP status codes is returned:
 
 - [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
+- [409](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409) (Conflict)
 - [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
 - [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500) (Internal Server Errors)
 
