@@ -18,5 +18,11 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 5.41.1
-current_generation: c6dff47c10a3eb2caf8f53d670cafbf95d8c995f
+  - commit_sha: 010e0d4d1c8baf8f5194fb0a3837b445c95d3463
+    tree_hash: 047d8c2909fc58f590603c5a63ce85a1f576df71
+    timestamp: 2026-12-14T10:56:51.147Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 5.41.1
+current_generation: 010e0d4d1c8baf8f5194fb0a3837b445c95d3463
 patches: []
