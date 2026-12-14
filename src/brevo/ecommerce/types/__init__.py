@@ -15,6 +15,7 @@ if typing.TYPE_CHECKING:
         CreateUpdateBatchProductsRequestProductsItemMetaInfoValue,
     )
     from .create_update_batch_products_response import CreateUpdateBatchProductsResponse
+    from .create_update_batch_wishlist_request_wishlists_item import CreateUpdateBatchWishlistRequestWishlistsItem
     from .create_update_category_response import CreateUpdateCategoryResponse
     from .create_update_product_request_meta_info_value import CreateUpdateProductRequestMetaInfoValue
     from .create_update_product_response import CreateUpdateProductResponse
@@ -45,6 +46,8 @@ if typing.TYPE_CHECKING:
     from .get_products_request_sort import GetProductsRequestSort
     from .get_products_request_sort_by_field import GetProductsRequestSortByField
     from .get_products_response import GetProductsResponse
+    from .get_wishlists_response import GetWishlistsResponse
+    from .get_wishlists_response_wishlists_item import GetWishlistsResponseWishlistsItem
     from .set_config_display_currency_response import SetConfigDisplayCurrencyResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateBatchOrderResponse": ".create_batch_order_response",
@@ -54,6 +57,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateUpdateBatchProductsRequestProductsItem": ".create_update_batch_products_request_products_item",
     "CreateUpdateBatchProductsRequestProductsItemMetaInfoValue": ".create_update_batch_products_request_products_item_meta_info_value",
     "CreateUpdateBatchProductsResponse": ".create_update_batch_products_response",
+    "CreateUpdateBatchWishlistRequestWishlistsItem": ".create_update_batch_wishlist_request_wishlists_item",
     "CreateUpdateCategoryResponse": ".create_update_category_response",
     "CreateUpdateProductRequestMetaInfoValue": ".create_update_product_request_meta_info_value",
     "CreateUpdateProductResponse": ".create_update_product_response",
@@ -72,6 +76,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetProductsRequestSort": ".get_products_request_sort",
     "GetProductsRequestSortByField": ".get_products_request_sort_by_field",
     "GetProductsResponse": ".get_products_response",
+    "GetWishlistsResponse": ".get_wishlists_response",
+    "GetWishlistsResponseWishlistsItem": ".get_wishlists_response_wishlists_item",
     "SetConfigDisplayCurrencyResponse": ".set_config_display_currency_response",
 }
 
@@ -105,6 +111,7 @@ __all__ = [
     "CreateUpdateBatchProductsRequestProductsItem",
     "CreateUpdateBatchProductsRequestProductsItemMetaInfoValue",
     "CreateUpdateBatchProductsResponse",
+    "CreateUpdateBatchWishlistRequestWishlistsItem",
     "CreateUpdateCategoryResponse",
     "CreateUpdateProductRequestMetaInfoValue",
     "CreateUpdateProductResponse",
@@ -123,5 +130,7 @@ __all__ = [
     "GetProductsRequestSort",
     "GetProductsRequestSortByField",
     "GetProductsResponse",
+    "GetWishlistsResponse",
+    "GetWishlistsResponseWishlistsItem",
     "SetConfigDisplayCurrencyResponse",
 ]

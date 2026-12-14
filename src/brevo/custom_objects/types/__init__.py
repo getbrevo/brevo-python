@@ -12,9 +12,13 @@ if typing.TYPE_CHECKING:
     )
     from .batch_delete_object_records_request_identifiers_ids import BatchDeleteObjectRecordsRequestIdentifiersIds
     from .batch_delete_object_records_response import BatchDeleteObjectRecordsResponse
+    from .get_associated_records_request_identifier_type import GetAssociatedRecordsRequestIdentifierType
     from .get_associated_records_response import GetAssociatedRecordsResponse
+    from .get_associated_records_response_errors_item import GetAssociatedRecordsResponseErrorsItem
+    from .get_associated_records_response_errors_item_code import GetAssociatedRecordsResponseErrorsItemCode
     from .get_associated_records_response_items_item import GetAssociatedRecordsResponseItemsItem
     from .get_associated_records_response_items_item_object import GetAssociatedRecordsResponseItemsItemObject
+    from .get_associated_records_response_items_item_source import GetAssociatedRecordsResponseItemsItemSource
     from .getrecords_request_association import GetrecordsRequestAssociation
     from .getrecords_request_sort import GetrecordsRequestSort
     from .getrecords_response import GetrecordsResponse
@@ -73,9 +77,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BatchDeleteObjectRecordsRequestIdentifiersExtIds": ".batch_delete_object_records_request_identifiers_ext_ids",
     "BatchDeleteObjectRecordsRequestIdentifiersIds": ".batch_delete_object_records_request_identifiers_ids",
     "BatchDeleteObjectRecordsResponse": ".batch_delete_object_records_response",
+    "GetAssociatedRecordsRequestIdentifierType": ".get_associated_records_request_identifier_type",
     "GetAssociatedRecordsResponse": ".get_associated_records_response",
+    "GetAssociatedRecordsResponseErrorsItem": ".get_associated_records_response_errors_item",
+    "GetAssociatedRecordsResponseErrorsItemCode": ".get_associated_records_response_errors_item_code",
     "GetAssociatedRecordsResponseItemsItem": ".get_associated_records_response_items_item",
     "GetAssociatedRecordsResponseItemsItemObject": ".get_associated_records_response_items_item_object",
+    "GetAssociatedRecordsResponseItemsItemSource": ".get_associated_records_response_items_item_source",
     "GetrecordsRequestAssociation": ".getrecords_request_association",
     "GetrecordsRequestSort": ".getrecords_request_sort",
     "GetrecordsResponse": ".getrecords_response",
@@ -130,9 +138,13 @@ __all__ = [
     "BatchDeleteObjectRecordsRequestIdentifiersExtIds",
     "BatchDeleteObjectRecordsRequestIdentifiersIds",
     "BatchDeleteObjectRecordsResponse",
+    "GetAssociatedRecordsRequestIdentifierType",
     "GetAssociatedRecordsResponse",
+    "GetAssociatedRecordsResponseErrorsItem",
+    "GetAssociatedRecordsResponseErrorsItemCode",
     "GetAssociatedRecordsResponseItemsItem",
     "GetAssociatedRecordsResponseItemsItemObject",
+    "GetAssociatedRecordsResponseItemsItemSource",
     "GetrecordsRequestAssociation",
     "GetrecordsRequestSort",
     "GetrecordsResponse",

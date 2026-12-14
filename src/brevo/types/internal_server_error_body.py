@@ -5,19 +5,10 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
-from .internal_server_error_body_code import InternalServerErrorBodyCode
 
 
 class InternalServerErrorBody(UncheckedBaseModel):
-    code: InternalServerErrorBodyCode = pydantic.Field()
-    """
-    Error code displayed in case of a failure
-    """
-
-    message: str = pydantic.Field()
-    """
-    Readable message associated to the failure
-    """
+    error: str
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

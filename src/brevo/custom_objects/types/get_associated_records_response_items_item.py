@@ -6,9 +6,15 @@ import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.unchecked_base_model import UncheckedBaseModel
 from .get_associated_records_response_items_item_object import GetAssociatedRecordsResponseItemsItemObject
+from .get_associated_records_response_items_item_source import GetAssociatedRecordsResponseItemsItemSource
 
 
 class GetAssociatedRecordsResponseItemsItem(UncheckedBaseModel):
+    source: typing.Optional[GetAssociatedRecordsResponseItemsItemSource] = pydantic.Field(default=None)
+    """
+    The source record this associated record belongs to. Only returned with `identifier_type`.
+    """
+
     object: typing.Optional[GetAssociatedRecordsResponseItemsItemObject] = pydantic.Field(default=None)
     """
     The associated record. `ext_id`, `attributes`, `created_at` and `updated_at` are omitted when they are not available for the record.

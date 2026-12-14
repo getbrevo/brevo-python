@@ -12,6 +12,9 @@ from ..types.order_billing import OrderBilling
 from ..types.order_identifiers import OrderIdentifiers
 from ..types.order_meta_info_value import OrderMetaInfoValue
 from ..types.order_products_item import OrderProductsItem
+from ..types.order_shipping import OrderShipping
+from ..types.wishlist_contact_identifiers import WishlistContactIdentifiers
+from ..types.wishlist_item import WishlistItem
 from .raw_client import AsyncRawEcommerceClient, RawEcommerceClient
 from .types.create_batch_order_response import CreateBatchOrderResponse
 from .types.create_product_alert_request_contact_identifiers import CreateProductAlertRequestContactIdentifiers
@@ -19,6 +22,7 @@ from .types.create_update_batch_category_request_categories_item import CreateUp
 from .types.create_update_batch_category_response import CreateUpdateBatchCategoryResponse
 from .types.create_update_batch_products_request_products_item import CreateUpdateBatchProductsRequestProductsItem
 from .types.create_update_batch_products_response import CreateUpdateBatchProductsResponse
+from .types.create_update_batch_wishlist_request_wishlists_item import CreateUpdateBatchWishlistRequestWishlistsItem
 from .types.create_update_category_response import CreateUpdateCategoryResponse
 from .types.create_update_product_request_meta_info_value import CreateUpdateProductRequestMetaInfoValue
 from .types.create_update_product_response import CreateUpdateProductResponse
@@ -42,6 +46,7 @@ from .types.get_orders_request_sort import GetOrdersRequestSort
 from .types.get_products_request_sort import GetProductsRequestSort
 from .types.get_products_request_sort_by_field import GetProductsRequestSortByField
 from .types.get_products_response import GetProductsResponse
+from .types.get_wishlists_response import GetWishlistsResponse
 from .types.set_config_display_currency_response import SetConfigDisplayCurrencyResponse
 
 # this is used as the default value for optional parameters
@@ -541,12 +546,13 @@ class EcommerceClient:
         limit: typing.Optional[int] = None,
         offset: typing.Optional[int] = None,
         sort: typing.Optional[GetOrdersRequestSort] = None,
+        secondary_sort_by_modified_at: typing.Optional[bool] = None,
         modified_since: typing.Optional[str] = None,
         created_since: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Any:
         """
-        Get all the orders
+        Returns the orders stored in your account. Each update sent for an order (for example a status change) is returned as a separate entry, so several entries can share the same `id`.
 
         Parameters
         ----------
@@ -558,6 +564,9 @@ class EcommerceClient:
 
         sort : typing.Optional[GetOrdersRequestSort]
             Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed
+
+        secondary_sort_by_modified_at : typing.Optional[bool]
+            When `true`, orders with the same `createdAt` are then ordered by their `updatedAt`, in the same direction as `sort`. Use it to get a stable order when paging through the results with `limit` and `offset`. Default is `false`.
 
         modified_since : typing.Optional[str]
             Filter (urlencoded) the orders modified after a given UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). **Prefer to pass your timezone in date-time format for accurate result.**
@@ -587,6 +596,7 @@ class EcommerceClient:
             limit=limit,
             offset=offset,
             sort=sort,
+            secondary_sort_by_modified_at=secondary_sort_by_modified_at,
             modified_since=modified_since,
             created_since=created_since,
             request_options=request_options,
@@ -605,12 +615,13 @@ class EcommerceClient:
         billing: typing.Optional[OrderBilling] = OMIT,
         coupons: typing.Optional[typing.Sequence[str]] = OMIT,
         identifiers: typing.Optional[OrderIdentifiers] = OMIT,
-        meta_info: typing.Optional[typing.Dict[str, OrderMetaInfoValue]] = OMIT,
+        shipping: typing.Optional[OrderShipping] = OMIT,
         store_id: typing.Optional[str] = OMIT,
+        meta_info: typing.Optional[typing.Dict[str, OrderMetaInfoValue]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> None:
         """
-        Manages the transactional status of the order
+        Creates an order or records a change to an existing order, identified by `id`. Each call is stored as a new entry for the order rather than replacing the previous one, so [Get order details](/reference/get-orders) can return several entries with the same `id` (one per status change or other update). Orders sent to this endpoint are processed as live data and can trigger automation workflows. To import past orders without triggering workflows, use [Create orders in batch](/reference/create-batch-order) with `historical: true`.
 
         Parameters
         ----------
@@ -618,7 +629,7 @@ class EcommerceClient:
             Total amount of the order, including all shipping expenses, tax and the price of items.
 
         created_at : str
-            Event occurrence UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when order is actually created.
+            UTC date-time when the order was created, in ISO 8601 format ending in `Z` (for example `2021-07-29T20:59:23Z`). Fractional seconds are accepted (`2021-07-29T20:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
 
         id : str
             Unique ID of the order.
@@ -629,7 +640,7 @@ class EcommerceClient:
             State of the order.
 
         updated_at : str
-            Event updated UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when the status of the order is actually changed/updated.
+            UTC date-time when the order status was last changed, in ISO 8601 format ending in `Z` (for example `2021-07-30T10:59:23Z`). Fractional seconds are accepted (`2021-07-30T10:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
 
         billing : typing.Optional[OrderBilling]
             Billing details of an order.
@@ -640,11 +651,14 @@ class EcommerceClient:
         identifiers : typing.Optional[OrderIdentifiers]
             Identifies the contact associated with the order.
 
-        meta_info : typing.Optional[typing.Dict[str, OrderMetaInfoValue]]
-            Meta data of order to store additional detail such as custom message, customer type, source.
+        shipping : typing.Optional[OrderShipping]
+            Shipping details of an order, when the recipient or ship-to address differs from billing.
 
         store_id : typing.Optional[str]
             ID of store where the order is placed
+
+        meta_info : typing.Optional[typing.Dict[str, OrderMetaInfoValue]]
+            Additional order details such as a custom message, customer type or source. Values can be strings, numbers or booleans. Strings in RFC 3339 format (for example `2021-07-29T20:59:23Z`) are stored as dates.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -685,8 +699,9 @@ class EcommerceClient:
             billing=billing,
             coupons=coupons,
             identifiers=identifiers,
-            meta_info=meta_info,
+            shipping=shipping,
             store_id=store_id,
+            meta_info=meta_info,
             request_options=request_options,
         )
         return _response.data
@@ -700,7 +715,7 @@ class EcommerceClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateBatchOrderResponse:
         """
-        Create multiple orders at one time instead of one order at a time
+        Creates multiple orders in one request instead of one order at a time. Each order is stored as a new entry rather than replacing a previous order with the same `id`, so [Get order details](/reference/get-orders) can return several entries with the same `id`.
 
         Parameters
         ----------
@@ -1137,6 +1152,323 @@ class EcommerceClient:
         """
         _response = self._raw_client.create_product_alert(
             id, contact_identifiers=contact_identifiers, request_options=request_options
+        )
+        return _response.data
+
+    def remove_wishlist_item(
+        self,
+        id: str,
+        product_id: str,
+        *,
+        variant_id: typing.Optional[str] = None,
+        store_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Remove a product from a wishlist and generate a `wishlist_item_removed` event. The request is processed asynchronously; removing a product that is not in the wishlist has no effect.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        product_id : str
+            Product ID as saved in the shop
+
+        variant_id : typing.Optional[str]
+            ID of the variant to remove. Required when the product was added with a `variantId`.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.ecommerce.remove_wishlist_item(
+            id="id",
+            product_id="productId",
+        )
+        """
+        _response = self._raw_client.remove_wishlist_item(
+            id, product_id, variant_id=variant_id, store_id=store_id, request_options=request_options
+        )
+        return _response.data
+
+    def add_wishlist_item(
+        self,
+        id: str,
+        *,
+        product_id: str,
+        identifiers: WishlistContactIdentifiers,
+        added_at: typing.Optional[dt.datetime] = OMIT,
+        quantity: typing.Optional[int] = OMIT,
+        variant_id: typing.Optional[str] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        store_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Add a product to a wishlist of a contact. If the wishlist does not exist it is created. If the product is already in the wishlist, its quantity is updated. The request is processed asynchronously and generates a `wishlist_item_added` event when the product is new in the wishlist.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        product_id : str
+            Product ID as saved in the shop
+
+        identifiers : WishlistContactIdentifiers
+
+        added_at : typing.Optional[dt.datetime]
+            UTC date-time (YYYY-MM-DDTHH:mm:ssZ) when the product was added to the wishlist. Defaults to the time of the request.
+
+        quantity : typing.Optional[int]
+            Wished quantity
+
+        variant_id : typing.Optional[str]
+            ID of the wished variant, as saved in the shop. When set, the variant must exist as a product in your Brevo catalog.
+
+        name : typing.Optional[str]
+            Name of the wishlist. Used when the wishlist is created by this request, or to rename it.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.ecommerce.add_wishlist_item(
+            id="id",
+            product_id="productId",
+            identifiers={"key": "value"},
+        )
+        """
+        _response = self._raw_client.add_wishlist_item(
+            id,
+            product_id=product_id,
+            identifiers=identifiers,
+            added_at=added_at,
+            quantity=quantity,
+            variant_id=variant_id,
+            name=name,
+            store_id=store_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def create_update_wishlist(
+        self,
+        id: str,
+        *,
+        identifiers: WishlistContactIdentifiers,
+        name: str,
+        historical: typing.Optional[bool] = OMIT,
+        items: typing.Optional[typing.Sequence[WishlistItem]] = OMIT,
+        store_id: typing.Optional[str] = OMIT,
+        updated_at: typing.Optional[dt.datetime] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Create a wishlist for a contact, or replace it with the state sent in the request: products missing from `items` are removed from the wishlist. A contact can have several wishlists per store. The request is processed asynchronously. A `wishlist_item_added` or `wishlist_item_removed` event is generated for each product added or removed, unless `historical` is `true`.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        identifiers : WishlistContactIdentifiers
+
+        name : str
+            Name of the wishlist
+
+        historical : typing.Optional[bool]
+            Set to `true` when importing past data, so that no `wishlist_item_added` or `wishlist_item_removed` event is generated.
+
+        items : typing.Optional[typing.Sequence[WishlistItem]]
+            Complete list of the products in the wishlist (maximum 500). A product and variant pair can appear only once. Products that do not exist in your Brevo catalog are ignored.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        updated_at : typing.Optional[dt.datetime]
+            UTC date-time (YYYY-MM-DDTHH:mm:ssZ) of the last change of the wishlist in the shop. Defaults to the time of the request. A request older than the stored wishlist is ignored.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.ecommerce.create_update_wishlist(
+            id="id",
+            identifiers={"key": "value"},
+            name="name",
+        )
+        """
+        _response = self._raw_client.create_update_wishlist(
+            id,
+            identifiers=identifiers,
+            name=name,
+            historical=historical,
+            items=items,
+            store_id=store_id,
+            updated_at=updated_at,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def delete_wishlist(
+        self, id: str, *, store_id: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Delete a wishlist and its products. A `wishlist_item_removed` event is generated for each product of the wishlist. The request is processed asynchronously; deleting a wishlist that does not exist has no effect.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.ecommerce.delete_wishlist(
+            id="id",
+        )
+        """
+        _response = self._raw_client.delete_wishlist(id, store_id=store_id, request_options=request_options)
+        return _response.data
+
+    def create_update_batch_wishlist(
+        self,
+        *,
+        wishlists: typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Create or replace up to 100 wishlists in one request. Each wishlist follows the same rules as `PUT /wishlists/{id}`. The request is processed asynchronously.
+
+        Parameters
+        ----------
+        wishlists : typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem]
+            Array of wishlists (1 to 100)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.ecommerce.create_update_batch_wishlist(
+            wishlists=[],
+        )
+        """
+        _response = self._raw_client.create_update_batch_wishlist(wishlists=wishlists, request_options=request_options)
+        return _response.data
+
+    def get_wishlists(
+        self,
+        *,
+        email_id: typing.Optional[str] = None,
+        phone_id: typing.Optional[str] = None,
+        ext_id: typing.Optional[str] = None,
+        store_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetWishlistsResponse:
+        """
+        Return all the wishlists of a contact with their products, optionally limited to one store. Returns an empty list when the contact is unknown or has no wishlist.
+
+        Parameters
+        ----------
+        email_id : typing.Optional[str]
+            Email address of the contact. At least one of `email_id`, `phone_id` or `ext_id` is required.
+
+        phone_id : typing.Optional[str]
+            Phone number of the contact, with country code
+
+        ext_id : typing.Optional[str]
+            Contact ID in your system
+
+        store_id : typing.Optional[str]
+            Return only the wishlists of this store
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetWishlistsResponse
+            Wishlists of the contact
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.ecommerce.get_wishlists()
+        """
+        _response = self._raw_client.get_wishlists(
+            email_id=email_id, phone_id=phone_id, ext_id=ext_id, store_id=store_id, request_options=request_options
         )
         return _response.data
 
@@ -1713,12 +2045,13 @@ class AsyncEcommerceClient:
         limit: typing.Optional[int] = None,
         offset: typing.Optional[int] = None,
         sort: typing.Optional[GetOrdersRequestSort] = None,
+        secondary_sort_by_modified_at: typing.Optional[bool] = None,
         modified_since: typing.Optional[str] = None,
         created_since: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.Any:
         """
-        Get all the orders
+        Returns the orders stored in your account. Each update sent for an order (for example a status change) is returned as a separate entry, so several entries can share the same `id`.
 
         Parameters
         ----------
@@ -1730,6 +2063,9 @@ class AsyncEcommerceClient:
 
         sort : typing.Optional[GetOrdersRequestSort]
             Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed
+
+        secondary_sort_by_modified_at : typing.Optional[bool]
+            When `true`, orders with the same `createdAt` are then ordered by their `updatedAt`, in the same direction as `sort`. Use it to get a stable order when paging through the results with `limit` and `offset`. Default is `false`.
 
         modified_since : typing.Optional[str]
             Filter (urlencoded) the orders modified after a given UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). **Prefer to pass your timezone in date-time format for accurate result.**
@@ -1767,6 +2103,7 @@ class AsyncEcommerceClient:
             limit=limit,
             offset=offset,
             sort=sort,
+            secondary_sort_by_modified_at=secondary_sort_by_modified_at,
             modified_since=modified_since,
             created_since=created_since,
             request_options=request_options,
@@ -1785,12 +2122,13 @@ class AsyncEcommerceClient:
         billing: typing.Optional[OrderBilling] = OMIT,
         coupons: typing.Optional[typing.Sequence[str]] = OMIT,
         identifiers: typing.Optional[OrderIdentifiers] = OMIT,
-        meta_info: typing.Optional[typing.Dict[str, OrderMetaInfoValue]] = OMIT,
+        shipping: typing.Optional[OrderShipping] = OMIT,
         store_id: typing.Optional[str] = OMIT,
+        meta_info: typing.Optional[typing.Dict[str, OrderMetaInfoValue]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> None:
         """
-        Manages the transactional status of the order
+        Creates an order or records a change to an existing order, identified by `id`. Each call is stored as a new entry for the order rather than replacing the previous one, so [Get order details](/reference/get-orders) can return several entries with the same `id` (one per status change or other update). Orders sent to this endpoint are processed as live data and can trigger automation workflows. To import past orders without triggering workflows, use [Create orders in batch](/reference/create-batch-order) with `historical: true`.
 
         Parameters
         ----------
@@ -1798,7 +2136,7 @@ class AsyncEcommerceClient:
             Total amount of the order, including all shipping expenses, tax and the price of items.
 
         created_at : str
-            Event occurrence UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when order is actually created.
+            UTC date-time when the order was created, in ISO 8601 format ending in `Z` (for example `2021-07-29T20:59:23Z`). Fractional seconds are accepted (`2021-07-29T20:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
 
         id : str
             Unique ID of the order.
@@ -1809,7 +2147,7 @@ class AsyncEcommerceClient:
             State of the order.
 
         updated_at : str
-            Event updated UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when the status of the order is actually changed/updated.
+            UTC date-time when the order status was last changed, in ISO 8601 format ending in `Z` (for example `2021-07-30T10:59:23Z`). Fractional seconds are accepted (`2021-07-30T10:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
 
         billing : typing.Optional[OrderBilling]
             Billing details of an order.
@@ -1820,11 +2158,14 @@ class AsyncEcommerceClient:
         identifiers : typing.Optional[OrderIdentifiers]
             Identifies the contact associated with the order.
 
-        meta_info : typing.Optional[typing.Dict[str, OrderMetaInfoValue]]
-            Meta data of order to store additional detail such as custom message, customer type, source.
+        shipping : typing.Optional[OrderShipping]
+            Shipping details of an order, when the recipient or ship-to address differs from billing.
 
         store_id : typing.Optional[str]
             ID of store where the order is placed
+
+        meta_info : typing.Optional[typing.Dict[str, OrderMetaInfoValue]]
+            Additional order details such as a custom message, customer type or source. Values can be strings, numbers or booleans. Strings in RFC 3339 format (for example `2021-07-29T20:59:23Z`) are stored as dates.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1873,8 +2214,9 @@ class AsyncEcommerceClient:
             billing=billing,
             coupons=coupons,
             identifiers=identifiers,
-            meta_info=meta_info,
+            shipping=shipping,
             store_id=store_id,
+            meta_info=meta_info,
             request_options=request_options,
         )
         return _response.data
@@ -1888,7 +2230,7 @@ class AsyncEcommerceClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateBatchOrderResponse:
         """
-        Create multiple orders at one time instead of one order at a time
+        Creates multiple orders in one request instead of one order at a time. Each order is stored as a new entry rather than replacing a previous order with the same `id`, so [Get order details](/reference/get-orders) can return several entries with the same `id`.
 
         Parameters
         ----------
@@ -2373,5 +2715,372 @@ class AsyncEcommerceClient:
         """
         _response = await self._raw_client.create_product_alert(
             id, contact_identifiers=contact_identifiers, request_options=request_options
+        )
+        return _response.data
+
+    async def remove_wishlist_item(
+        self,
+        id: str,
+        product_id: str,
+        *,
+        variant_id: typing.Optional[str] = None,
+        store_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Remove a product from a wishlist and generate a `wishlist_item_removed` event. The request is processed asynchronously; removing a product that is not in the wishlist has no effect.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        product_id : str
+            Product ID as saved in the shop
+
+        variant_id : typing.Optional[str]
+            ID of the variant to remove. Required when the product was added with a `variantId`.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.ecommerce.remove_wishlist_item(
+                id="id",
+                product_id="productId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.remove_wishlist_item(
+            id, product_id, variant_id=variant_id, store_id=store_id, request_options=request_options
+        )
+        return _response.data
+
+    async def add_wishlist_item(
+        self,
+        id: str,
+        *,
+        product_id: str,
+        identifiers: WishlistContactIdentifiers,
+        added_at: typing.Optional[dt.datetime] = OMIT,
+        quantity: typing.Optional[int] = OMIT,
+        variant_id: typing.Optional[str] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        store_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Add a product to a wishlist of a contact. If the wishlist does not exist it is created. If the product is already in the wishlist, its quantity is updated. The request is processed asynchronously and generates a `wishlist_item_added` event when the product is new in the wishlist.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        product_id : str
+            Product ID as saved in the shop
+
+        identifiers : WishlistContactIdentifiers
+
+        added_at : typing.Optional[dt.datetime]
+            UTC date-time (YYYY-MM-DDTHH:mm:ssZ) when the product was added to the wishlist. Defaults to the time of the request.
+
+        quantity : typing.Optional[int]
+            Wished quantity
+
+        variant_id : typing.Optional[str]
+            ID of the wished variant, as saved in the shop. When set, the variant must exist as a product in your Brevo catalog.
+
+        name : typing.Optional[str]
+            Name of the wishlist. Used when the wishlist is created by this request, or to rename it.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.ecommerce.add_wishlist_item(
+                id="id",
+                product_id="productId",
+                identifiers={"key": "value"},
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.add_wishlist_item(
+            id,
+            product_id=product_id,
+            identifiers=identifiers,
+            added_at=added_at,
+            quantity=quantity,
+            variant_id=variant_id,
+            name=name,
+            store_id=store_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def create_update_wishlist(
+        self,
+        id: str,
+        *,
+        identifiers: WishlistContactIdentifiers,
+        name: str,
+        historical: typing.Optional[bool] = OMIT,
+        items: typing.Optional[typing.Sequence[WishlistItem]] = OMIT,
+        store_id: typing.Optional[str] = OMIT,
+        updated_at: typing.Optional[dt.datetime] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Create a wishlist for a contact, or replace it with the state sent in the request: products missing from `items` are removed from the wishlist. A contact can have several wishlists per store. The request is processed asynchronously. A `wishlist_item_added` or `wishlist_item_removed` event is generated for each product added or removed, unless `historical` is `true`.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        identifiers : WishlistContactIdentifiers
+
+        name : str
+            Name of the wishlist
+
+        historical : typing.Optional[bool]
+            Set to `true` when importing past data, so that no `wishlist_item_added` or `wishlist_item_removed` event is generated.
+
+        items : typing.Optional[typing.Sequence[WishlistItem]]
+            Complete list of the products in the wishlist (maximum 500). A product and variant pair can appear only once. Products that do not exist in your Brevo catalog are ignored.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        updated_at : typing.Optional[dt.datetime]
+            UTC date-time (YYYY-MM-DDTHH:mm:ssZ) of the last change of the wishlist in the shop. Defaults to the time of the request. A request older than the stored wishlist is ignored.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.ecommerce.create_update_wishlist(
+                id="id",
+                identifiers={"key": "value"},
+                name="name",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_update_wishlist(
+            id,
+            identifiers=identifiers,
+            name=name,
+            historical=historical,
+            items=items,
+            store_id=store_id,
+            updated_at=updated_at,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def delete_wishlist(
+        self, id: str, *, store_id: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Delete a wishlist and its products. A `wishlist_item_removed` event is generated for each product of the wishlist. The request is processed asynchronously; deleting a wishlist that does not exist has no effect.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.ecommerce.delete_wishlist(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_wishlist(id, store_id=store_id, request_options=request_options)
+        return _response.data
+
+    async def create_update_batch_wishlist(
+        self,
+        *,
+        wishlists: typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Create or replace up to 100 wishlists in one request. Each wishlist follows the same rules as `PUT /wishlists/{id}`. The request is processed asynchronously.
+
+        Parameters
+        ----------
+        wishlists : typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem]
+            Array of wishlists (1 to 100)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.ecommerce.create_update_batch_wishlist(
+                wishlists=[],
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_update_batch_wishlist(
+            wishlists=wishlists, request_options=request_options
+        )
+        return _response.data
+
+    async def get_wishlists(
+        self,
+        *,
+        email_id: typing.Optional[str] = None,
+        phone_id: typing.Optional[str] = None,
+        ext_id: typing.Optional[str] = None,
+        store_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetWishlistsResponse:
+        """
+        Return all the wishlists of a contact with their products, optionally limited to one store. Returns an empty list when the contact is unknown or has no wishlist.
+
+        Parameters
+        ----------
+        email_id : typing.Optional[str]
+            Email address of the contact. At least one of `email_id`, `phone_id` or `ext_id` is required.
+
+        phone_id : typing.Optional[str]
+            Phone number of the contact, with country code
+
+        ext_id : typing.Optional[str]
+            Contact ID in your system
+
+        store_id : typing.Optional[str]
+            Return only the wishlists of this store
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetWishlistsResponse
+            Wishlists of the contact
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.ecommerce.get_wishlists()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_wishlists(
+            email_id=email_id, phone_id=phone_id, ext_id=ext_id, store_id=store_id, request_options=request_options
         )
         return _response.data

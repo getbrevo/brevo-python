@@ -9,8 +9,38 @@ if typing.TYPE_CHECKING:
     from .ab_test_version_clicks import AbTestVersionClicks
     from .ab_test_version_clicks_item import AbTestVersionClicksItem
     from .ab_test_version_stats import AbTestVersionStats
+    from .automation_channel_metrics import AutomationChannelMetrics
+    from .automation_workflow_definition import AutomationWorkflowDefinition
+    from .automation_workflow_definition_status import AutomationWorkflowDefinitionStatus
+    from .automation_workflow_definition_steps_item import AutomationWorkflowDefinitionStepsItem
+    from .automation_workflow_definition_triggers_item import AutomationWorkflowDefinitionTriggersItem
+    from .automation_workflow_definition_triggers_item_reentry import AutomationWorkflowDefinitionTriggersItemReentry
+    from .automation_workflow_editable import AutomationWorkflowEditable
+    from .automation_workflow_editable_preserved import AutomationWorkflowEditablePreserved
+    from .automation_workflow_editable_preserved_conditions_item import (
+        AutomationWorkflowEditablePreservedConditionsItem,
+    )
+    from .automation_workflow_editable_preserved_conditions_item_kind import (
+        AutomationWorkflowEditablePreservedConditionsItemKind,
+    )
+    from .automation_workflow_editable_preserved_settings_item import AutomationWorkflowEditablePreservedSettingsItem
+    from .automation_workflow_editable_templates_value import AutomationWorkflowEditableTemplatesValue
+    from .automation_workflow_editable_unsupported_item import AutomationWorkflowEditableUnsupportedItem
+    from .automation_workflow_metrics import AutomationWorkflowMetrics
+    from .automation_workflow_metrics_conversions import AutomationWorkflowMetricsConversions
+    from .automation_workflow_metrics_conversions_events_item import AutomationWorkflowMetricsConversionsEventsItem
+    from .automation_workflow_metrics_date_range import AutomationWorkflowMetricsDateRange
+    from .automation_workflow_metrics_status import AutomationWorkflowMetricsStatus
+    from .automation_workflow_metrics_steps_item import AutomationWorkflowMetricsStepsItem
+    from .automation_workflow_metrics_throughput import AutomationWorkflowMetricsThroughput
+    from .automation_workflow_metrics_throughput_active_now import AutomationWorkflowMetricsThroughputActiveNow
+    from .automation_workflow_metrics_throughput_entry_breakdown import (
+        AutomationWorkflowMetricsThroughputEntryBreakdown,
+    )
     from .bad_request_error_body import BadRequestErrorBody
     from .bad_request_error_body_code import BadRequestErrorBodyCode
+    from .bad_request_error_body_error import BadRequestErrorBodyError
+    from .bad_request_error_body_errors_item import BadRequestErrorBodyErrorsItem
     from .balance_definition import BalanceDefinition
     from .balance_definition_balance_availability_duration_modifier import (
         BalanceDefinitionBalanceAvailabilityDurationModifier,
@@ -32,6 +62,7 @@ if typing.TYPE_CHECKING:
     from .cart import Cart
     from .company import Company
     from .configuration import Configuration
+    from .conflict_error_body import ConflictErrorBody
     from .consent_group import ConsentGroup
     from .consent_group_item import ConsentGroupItem
     from .consent_group_item_status import ConsentGroupItemStatus
@@ -109,6 +140,7 @@ if typing.TYPE_CHECKING:
     from .order_identifiers import OrderIdentifiers
     from .order_meta_info_value import OrderMetaInfoValue
     from .order_products_item import OrderProductsItem
+    from .order_shipping import OrderShipping
     from .pipeline import Pipeline
     from .pipeline_stages_item import PipelineStagesItem
     from .pipelines import Pipelines
@@ -152,13 +184,40 @@ if typing.TYPE_CHECKING:
     from .value_response import ValueResponse
     from .variables_items import VariablesItems
     from .wallet_pass_install_url import WalletPassInstallUrl
+    from .wallet_pass_redeem_response import WalletPassRedeemResponse
     from .whatsapp_camp_stats import WhatsappCampStats
+    from .wishlist_contact_identifiers import WishlistContactIdentifiers
+    from .wishlist_item import WishlistItem
 _dynamic_imports: typing.Dict[str, str] = {
     "AbTestVersionClicks": ".ab_test_version_clicks",
     "AbTestVersionClicksItem": ".ab_test_version_clicks_item",
     "AbTestVersionStats": ".ab_test_version_stats",
+    "AutomationChannelMetrics": ".automation_channel_metrics",
+    "AutomationWorkflowDefinition": ".automation_workflow_definition",
+    "AutomationWorkflowDefinitionStatus": ".automation_workflow_definition_status",
+    "AutomationWorkflowDefinitionStepsItem": ".automation_workflow_definition_steps_item",
+    "AutomationWorkflowDefinitionTriggersItem": ".automation_workflow_definition_triggers_item",
+    "AutomationWorkflowDefinitionTriggersItemReentry": ".automation_workflow_definition_triggers_item_reentry",
+    "AutomationWorkflowEditable": ".automation_workflow_editable",
+    "AutomationWorkflowEditablePreserved": ".automation_workflow_editable_preserved",
+    "AutomationWorkflowEditablePreservedConditionsItem": ".automation_workflow_editable_preserved_conditions_item",
+    "AutomationWorkflowEditablePreservedConditionsItemKind": ".automation_workflow_editable_preserved_conditions_item_kind",
+    "AutomationWorkflowEditablePreservedSettingsItem": ".automation_workflow_editable_preserved_settings_item",
+    "AutomationWorkflowEditableTemplatesValue": ".automation_workflow_editable_templates_value",
+    "AutomationWorkflowEditableUnsupportedItem": ".automation_workflow_editable_unsupported_item",
+    "AutomationWorkflowMetrics": ".automation_workflow_metrics",
+    "AutomationWorkflowMetricsConversions": ".automation_workflow_metrics_conversions",
+    "AutomationWorkflowMetricsConversionsEventsItem": ".automation_workflow_metrics_conversions_events_item",
+    "AutomationWorkflowMetricsDateRange": ".automation_workflow_metrics_date_range",
+    "AutomationWorkflowMetricsStatus": ".automation_workflow_metrics_status",
+    "AutomationWorkflowMetricsStepsItem": ".automation_workflow_metrics_steps_item",
+    "AutomationWorkflowMetricsThroughput": ".automation_workflow_metrics_throughput",
+    "AutomationWorkflowMetricsThroughputActiveNow": ".automation_workflow_metrics_throughput_active_now",
+    "AutomationWorkflowMetricsThroughputEntryBreakdown": ".automation_workflow_metrics_throughput_entry_breakdown",
     "BadRequestErrorBody": ".bad_request_error_body",
     "BadRequestErrorBodyCode": ".bad_request_error_body_code",
+    "BadRequestErrorBodyError": ".bad_request_error_body_error",
+    "BadRequestErrorBodyErrorsItem": ".bad_request_error_body_errors_item",
     "BalanceDefinition": ".balance_definition",
     "BalanceDefinitionBalanceAvailabilityDurationModifier": ".balance_definition_balance_availability_duration_modifier",
     "BalanceDefinitionBalanceAvailabilityDurationUnit": ".balance_definition_balance_availability_duration_unit",
@@ -176,6 +235,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Cart": ".cart",
     "Company": ".company",
     "Configuration": ".configuration",
+    "ConflictErrorBody": ".conflict_error_body",
     "ConsentGroup": ".consent_group",
     "ConsentGroupItem": ".consent_group_item",
     "ConsentGroupItemStatus": ".consent_group_item_status",
@@ -251,6 +311,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrderIdentifiers": ".order_identifiers",
     "OrderMetaInfoValue": ".order_meta_info_value",
     "OrderProductsItem": ".order_products_item",
+    "OrderShipping": ".order_shipping",
     "Pipeline": ".pipeline",
     "PipelineStagesItem": ".pipeline_stages_item",
     "Pipelines": ".pipelines",
@@ -294,7 +355,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ValueResponse": ".value_response",
     "VariablesItems": ".variables_items",
     "WalletPassInstallUrl": ".wallet_pass_install_url",
+    "WalletPassRedeemResponse": ".wallet_pass_redeem_response",
     "WhatsappCampStats": ".whatsapp_camp_stats",
+    "WishlistContactIdentifiers": ".wishlist_contact_identifiers",
+    "WishlistItem": ".wishlist_item",
 }
 
 
@@ -323,8 +387,32 @@ __all__ = [
     "AbTestVersionClicks",
     "AbTestVersionClicksItem",
     "AbTestVersionStats",
+    "AutomationChannelMetrics",
+    "AutomationWorkflowDefinition",
+    "AutomationWorkflowDefinitionStatus",
+    "AutomationWorkflowDefinitionStepsItem",
+    "AutomationWorkflowDefinitionTriggersItem",
+    "AutomationWorkflowDefinitionTriggersItemReentry",
+    "AutomationWorkflowEditable",
+    "AutomationWorkflowEditablePreserved",
+    "AutomationWorkflowEditablePreservedConditionsItem",
+    "AutomationWorkflowEditablePreservedConditionsItemKind",
+    "AutomationWorkflowEditablePreservedSettingsItem",
+    "AutomationWorkflowEditableTemplatesValue",
+    "AutomationWorkflowEditableUnsupportedItem",
+    "AutomationWorkflowMetrics",
+    "AutomationWorkflowMetricsConversions",
+    "AutomationWorkflowMetricsConversionsEventsItem",
+    "AutomationWorkflowMetricsDateRange",
+    "AutomationWorkflowMetricsStatus",
+    "AutomationWorkflowMetricsStepsItem",
+    "AutomationWorkflowMetricsThroughput",
+    "AutomationWorkflowMetricsThroughputActiveNow",
+    "AutomationWorkflowMetricsThroughputEntryBreakdown",
     "BadRequestErrorBody",
     "BadRequestErrorBodyCode",
+    "BadRequestErrorBodyError",
+    "BadRequestErrorBodyErrorsItem",
     "BalanceDefinition",
     "BalanceDefinitionBalanceAvailabilityDurationModifier",
     "BalanceDefinitionBalanceAvailabilityDurationUnit",
@@ -342,6 +430,7 @@ __all__ = [
     "Cart",
     "Company",
     "Configuration",
+    "ConflictErrorBody",
     "ConsentGroup",
     "ConsentGroupItem",
     "ConsentGroupItemStatus",
@@ -417,6 +506,7 @@ __all__ = [
     "OrderIdentifiers",
     "OrderMetaInfoValue",
     "OrderProductsItem",
+    "OrderShipping",
     "Pipeline",
     "PipelineStagesItem",
     "Pipelines",
@@ -460,5 +550,8 @@ __all__ = [
     "ValueResponse",
     "VariablesItems",
     "WalletPassInstallUrl",
+    "WalletPassRedeemResponse",
     "WhatsappCampStats",
+    "WishlistContactIdentifiers",
+    "WishlistItem",
 ]

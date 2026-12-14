@@ -18,7 +18,11 @@ from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.error_model import ErrorModel
 from ..types.wallet_pass_install_url import WalletPassInstallUrl
+from ..types.wallet_pass_redeem_response import WalletPassRedeemResponse
 from pydantic import ValidationError
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class RawWalletClient:
@@ -137,6 +141,144 @@ class RawWalletClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def redeem_wallet_pass(
+        self,
+        installation_id: str,
+        *,
+        amount_spent: typing.Optional[float] = OMIT,
+        custom_data: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        event_tag: typing.Optional[str] = OMIT,
+        location: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[WalletPassRedeemResponse]:
+        """
+        Record that a wallet pass installation was scanned or redeemed. This issues a `wallet_pass_scanned` event that can trigger automations and update contact segments (for example to track store visits, event attendance or loyalty check-ins). The request body is optional; any details supplied (location, amount spent, event tag, custom data) are carried on the event.
+
+        Parameters
+        ----------
+        installation_id : str
+            Installation ID. The unique identifier of the pass installation being redeemed (as issued when the contact added the pass to their wallet).
+
+        amount_spent : typing.Optional[float]
+            Amount spent during the visit or transaction. Useful for point-of-sale integrations and purchase tracking.
+
+        custom_data : typing.Optional[typing.Dict[str, typing.Any]]
+            Arbitrary key/value pairs merged into the scan event's properties, for use in automations and segmentation (e.g. register id, cashier, department). Reserved keys take precedence over the same keys supplied here: `passId` is always set by the endpoint, and `location`, `amountSpent` and `eventTag` are replaced by the matching top-level fields when those are sent.
+
+        event_tag : typing.Optional[str]
+            Free-form tag identifying the event or context of the scan (e.g. an event name a contact attended). Useful to segment or route automations.
+
+        location : typing.Optional[str]
+            Location where the scan occurred. Can be a store name, address, or any identifier relevant to your use case.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[WalletPassRedeemResponse]
+            Redemption recorded successfully.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"wallet/passes/{encode_path_param(installation_id)}/redeem",
+            method="POST",
+            json={
+                "amountSpent": amount_spent,
+                "customData": custom_data,
+                "eventTag": event_tag,
+                "location": location,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    WalletPassRedeemResponse,
+                    construct_type(
+                        type_=WalletPassRedeemResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorModel,
+                        construct_type(
+                            type_=ErrorModel,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawWalletClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -175,6 +317,144 @@ class AsyncRawWalletClient:
                     WalletPassInstallUrl,
                     construct_type(
                         type_=WalletPassInstallUrl,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorModel,
+                        construct_type(
+                            type_=ErrorModel,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def redeem_wallet_pass(
+        self,
+        installation_id: str,
+        *,
+        amount_spent: typing.Optional[float] = OMIT,
+        custom_data: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        event_tag: typing.Optional[str] = OMIT,
+        location: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[WalletPassRedeemResponse]:
+        """
+        Record that a wallet pass installation was scanned or redeemed. This issues a `wallet_pass_scanned` event that can trigger automations and update contact segments (for example to track store visits, event attendance or loyalty check-ins). The request body is optional; any details supplied (location, amount spent, event tag, custom data) are carried on the event.
+
+        Parameters
+        ----------
+        installation_id : str
+            Installation ID. The unique identifier of the pass installation being redeemed (as issued when the contact added the pass to their wallet).
+
+        amount_spent : typing.Optional[float]
+            Amount spent during the visit or transaction. Useful for point-of-sale integrations and purchase tracking.
+
+        custom_data : typing.Optional[typing.Dict[str, typing.Any]]
+            Arbitrary key/value pairs merged into the scan event's properties, for use in automations and segmentation (e.g. register id, cashier, department). Reserved keys take precedence over the same keys supplied here: `passId` is always set by the endpoint, and `location`, `amountSpent` and `eventTag` are replaced by the matching top-level fields when those are sent.
+
+        event_tag : typing.Optional[str]
+            Free-form tag identifying the event or context of the scan (e.g. an event name a contact attended). Useful to segment or route automations.
+
+        location : typing.Optional[str]
+            Location where the scan occurred. Can be a store name, address, or any identifier relevant to your use case.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[WalletPassRedeemResponse]
+            Redemption recorded successfully.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"wallet/passes/{encode_path_param(installation_id)}/redeem",
+            method="POST",
+            json={
+                "amountSpent": amount_spent,
+                "customData": custom_data,
+                "eventTag": event_tag,
+                "location": location,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    WalletPassRedeemResponse,
+                    construct_type(
+                        type_=WalletPassRedeemResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

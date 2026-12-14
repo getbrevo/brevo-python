@@ -13,7 +13,9 @@ from .environment import BrevoEnvironment
 
 if typing.TYPE_CHECKING:
     from .account.client import AccountClient, AsyncAccountClient
+    from .automation.client import AsyncAutomationClient, AutomationClient
     from .balance.client import AsyncBalanceClient, BalanceClient
+    from .branding.client import AsyncBrandingClient, BrandingClient
     from .companies.client import AsyncCompaniesClient, CompaniesClient
     from .consent_groups.client import AsyncConsentGroupsClient, ConsentGroupsClient
     from .contacts.client import AsyncContactsClient, ContactsClient
@@ -24,6 +26,7 @@ if typing.TYPE_CHECKING:
     from .domains.client import AsyncDomainsClient, DomainsClient
     from .ecommerce.client import AsyncEcommerceClient, EcommerceClient
     from .email_campaigns.client import AsyncEmailCampaignsClient, EmailCampaignsClient
+    from .email_editor.client import AsyncEmailEditorClient, EmailEditorClient
     from .event.client import AsyncEventClient, EventClient
     from .external_feeds.client import AsyncExternalFeedsClient, ExternalFeedsClient
     from .files.client import AsyncFilesClient, FilesClient
@@ -263,6 +266,7 @@ class Brevo:
         self._reward: typing.Optional[RewardClient] = None
         self._tier: typing.Optional[TierClient] = None
         self._wallet: typing.Optional[WalletClient] = None
+        self._automation: typing.Optional[AutomationClient] = None
         self._email_campaigns: typing.Optional[EmailCampaignsClient] = None
         self._sms_campaigns: typing.Optional[SmsCampaignsClient] = None
         self._whats_app_campaigns: typing.Optional[WhatsAppCampaignsClient] = None
@@ -275,6 +279,8 @@ class Brevo:
         self._transactional_emails: typing.Optional[TransactionalEmailsClient] = None
         self._transactional_sms: typing.Optional[TransactionalSmsClient] = None
         self._sms_templates: typing.Optional[SmsTemplatesClient] = None
+        self._branding: typing.Optional[BrandingClient] = None
+        self._email_editor: typing.Optional[EmailEditorClient] = None
         self._o_auth: typing.Optional[OAuthClient] = None
 
     @property
@@ -454,6 +460,14 @@ class Brevo:
         return self._wallet
 
     @property
+    def automation(self):
+        if self._automation is None:
+            from .automation.client import AutomationClient  # noqa: E402
+
+            self._automation = AutomationClient(client_wrapper=self._client_wrapper)
+        return self._automation
+
+    @property
     def email_campaigns(self):
         if self._email_campaigns is None:
             from .email_campaigns.client import EmailCampaignsClient  # noqa: E402
@@ -548,6 +562,22 @@ class Brevo:
 
             self._sms_templates = SmsTemplatesClient(client_wrapper=self._client_wrapper)
         return self._sms_templates
+
+    @property
+    def branding(self):
+        if self._branding is None:
+            from .branding.client import BrandingClient  # noqa: E402
+
+            self._branding = BrandingClient(client_wrapper=self._client_wrapper)
+        return self._branding
+
+    @property
+    def email_editor(self):
+        if self._email_editor is None:
+            from .email_editor.client import EmailEditorClient  # noqa: E402
+
+            self._email_editor = EmailEditorClient(client_wrapper=self._client_wrapper)
+        return self._email_editor
 
     @property
     def o_auth(self):
@@ -807,6 +837,7 @@ class AsyncBrevo:
         self._reward: typing.Optional[AsyncRewardClient] = None
         self._tier: typing.Optional[AsyncTierClient] = None
         self._wallet: typing.Optional[AsyncWalletClient] = None
+        self._automation: typing.Optional[AsyncAutomationClient] = None
         self._email_campaigns: typing.Optional[AsyncEmailCampaignsClient] = None
         self._sms_campaigns: typing.Optional[AsyncSmsCampaignsClient] = None
         self._whats_app_campaigns: typing.Optional[AsyncWhatsAppCampaignsClient] = None
@@ -819,6 +850,8 @@ class AsyncBrevo:
         self._transactional_emails: typing.Optional[AsyncTransactionalEmailsClient] = None
         self._transactional_sms: typing.Optional[AsyncTransactionalSmsClient] = None
         self._sms_templates: typing.Optional[AsyncSmsTemplatesClient] = None
+        self._branding: typing.Optional[AsyncBrandingClient] = None
+        self._email_editor: typing.Optional[AsyncEmailEditorClient] = None
         self._o_auth: typing.Optional[AsyncOAuthClient] = None
 
     @property
@@ -998,6 +1031,14 @@ class AsyncBrevo:
         return self._wallet
 
     @property
+    def automation(self):
+        if self._automation is None:
+            from .automation.client import AsyncAutomationClient  # noqa: E402
+
+            self._automation = AsyncAutomationClient(client_wrapper=self._client_wrapper)
+        return self._automation
+
+    @property
     def email_campaigns(self):
         if self._email_campaigns is None:
             from .email_campaigns.client import AsyncEmailCampaignsClient  # noqa: E402
@@ -1092,6 +1133,22 @@ class AsyncBrevo:
 
             self._sms_templates = AsyncSmsTemplatesClient(client_wrapper=self._client_wrapper)
         return self._sms_templates
+
+    @property
+    def branding(self):
+        if self._branding is None:
+            from .branding.client import AsyncBrandingClient  # noqa: E402
+
+            self._branding = AsyncBrandingClient(client_wrapper=self._client_wrapper)
+        return self._branding
+
+    @property
+    def email_editor(self):
+        if self._email_editor is None:
+            from .email_editor.client import AsyncEmailEditorClient  # noqa: E402
+
+            self._email_editor = AsyncEmailEditorClient(client_wrapper=self._client_wrapper)
+        return self._email_editor
 
     @property
     def o_auth(self):

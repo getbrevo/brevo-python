@@ -14,6 +14,7 @@ if typing.TYPE_CHECKING:
         CreateUpdateBatchProductsRequestProductsItem,
         CreateUpdateBatchProductsRequestProductsItemMetaInfoValue,
         CreateUpdateBatchProductsResponse,
+        CreateUpdateBatchWishlistRequestWishlistsItem,
         CreateUpdateCategoryResponse,
         CreateUpdateProductRequestMetaInfoValue,
         CreateUpdateProductResponse,
@@ -32,6 +33,8 @@ if typing.TYPE_CHECKING:
         GetProductsRequestSort,
         GetProductsRequestSortByField,
         GetProductsResponse,
+        GetWishlistsResponse,
+        GetWishlistsResponseWishlistsItem,
         SetConfigDisplayCurrencyResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -42,6 +45,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateUpdateBatchProductsRequestProductsItem": ".types",
     "CreateUpdateBatchProductsRequestProductsItemMetaInfoValue": ".types",
     "CreateUpdateBatchProductsResponse": ".types",
+    "CreateUpdateBatchWishlistRequestWishlistsItem": ".types",
     "CreateUpdateCategoryResponse": ".types",
     "CreateUpdateProductRequestMetaInfoValue": ".types",
     "CreateUpdateProductResponse": ".types",
@@ -60,6 +64,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetProductsRequestSort": ".types",
     "GetProductsRequestSortByField": ".types",
     "GetProductsResponse": ".types",
+    "GetWishlistsResponse": ".types",
+    "GetWishlistsResponseWishlistsItem": ".types",
     "SetConfigDisplayCurrencyResponse": ".types",
 }
 
@@ -93,6 +99,7 @@ __all__ = [
     "CreateUpdateBatchProductsRequestProductsItem",
     "CreateUpdateBatchProductsRequestProductsItemMetaInfoValue",
     "CreateUpdateBatchProductsResponse",
+    "CreateUpdateBatchWishlistRequestWishlistsItem",
     "CreateUpdateCategoryResponse",
     "CreateUpdateProductRequestMetaInfoValue",
     "CreateUpdateProductResponse",
@@ -111,5 +118,7 @@ __all__ = [
     "GetProductsRequestSort",
     "GetProductsRequestSortByField",
     "GetProductsResponse",
+    "GetWishlistsResponse",
+    "GetWishlistsResponseWishlistsItem",
     "SetConfigDisplayCurrencyResponse",
 ]

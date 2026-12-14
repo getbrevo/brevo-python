@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.unchecked_base_model import UncheckedBaseModel
+from .get_associated_records_response_errors_item import GetAssociatedRecordsResponseErrorsItem
 from .get_associated_records_response_items_item import GetAssociatedRecordsResponseItemsItem
 
 
@@ -16,12 +17,17 @@ class GetAssociatedRecordsResponse(UncheckedBaseModel):
 
     items: typing.Optional[typing.List[GetAssociatedRecordsResponseItemsItem]] = pydantic.Field(default=None)
     """
-    Associated records for this page, up to 20 per page. Fewer when the last page is reached, empty when the source record has no matching associations.
+    Associated records for this page, up to 20 per page (up to `limit` with `identifier_type`). Fewer when the last page is reached, empty when the source records have no matching associations.
     """
 
     offset: typing.Optional[int] = pydantic.Field(default=None)
     """
     The offset that was requested.
+    """
+
+    errors: typing.Optional[typing.List[GetAssociatedRecordsResponseErrorsItem]] = pydantic.Field(default=None)
+    """
+    Only returned with `identifier_type`, and then always present: the identifiers that return no records, in request order. Empty when every identifier matches a source record.
     """
 
     if IS_PYDANTIC_V2:
