@@ -5,7 +5,11 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.wallet_pass_install_url import WalletPassInstallUrl
+from ..types.wallet_pass_redeem_response import WalletPassRedeemResponse
 from .raw_client import AsyncRawWalletClient, RawWalletClient
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class WalletClient:
@@ -59,6 +63,66 @@ class WalletClient:
         )
         """
         _response = self._raw_client.get_wallet_pass_install_url(pass_id, contact_id, request_options=request_options)
+        return _response.data
+
+    def redeem_wallet_pass(
+        self,
+        installation_id: str,
+        *,
+        amount_spent: typing.Optional[float] = OMIT,
+        custom_data: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        event_tag: typing.Optional[str] = OMIT,
+        location: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> WalletPassRedeemResponse:
+        """
+        Record that a wallet pass installation was scanned or redeemed. This issues a `wallet_pass_scanned` event that can trigger automations and update contact segments (for example to track store visits, event attendance or loyalty check-ins). The request body is optional; any details supplied (location, amount spent, event tag, custom data) are carried on the event.
+
+        Parameters
+        ----------
+        installation_id : str
+            Installation ID. The unique identifier of the pass installation being redeemed (as issued when the contact added the pass to their wallet).
+
+        amount_spent : typing.Optional[float]
+            Amount spent during the visit or transaction. Useful for point-of-sale integrations and purchase tracking.
+
+        custom_data : typing.Optional[typing.Dict[str, typing.Any]]
+            Arbitrary key/value pairs merged into the scan event's properties, for use in automations and segmentation (e.g. register id, cashier, department). Reserved keys take precedence over the same keys supplied here: `passId` is always set by the endpoint, and `location`, `amountSpent` and `eventTag` are replaced by the matching top-level fields when those are sent.
+
+        event_tag : typing.Optional[str]
+            Free-form tag identifying the event or context of the scan (e.g. an event name a contact attended). Useful to segment or route automations.
+
+        location : typing.Optional[str]
+            Location where the scan occurred. Can be a store name, address, or any identifier relevant to your use case.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        WalletPassRedeemResponse
+            Redemption recorded successfully.
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.wallet.redeem_wallet_pass(
+            installation_id="installationId",
+        )
+        """
+        _response = self._raw_client.redeem_wallet_pass(
+            installation_id,
+            amount_spent=amount_spent,
+            custom_data=custom_data,
+            event_tag=event_tag,
+            location=location,
+            request_options=request_options,
+        )
         return _response.data
 
 
@@ -122,5 +186,73 @@ class AsyncWalletClient:
         """
         _response = await self._raw_client.get_wallet_pass_install_url(
             pass_id, contact_id, request_options=request_options
+        )
+        return _response.data
+
+    async def redeem_wallet_pass(
+        self,
+        installation_id: str,
+        *,
+        amount_spent: typing.Optional[float] = OMIT,
+        custom_data: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
+        event_tag: typing.Optional[str] = OMIT,
+        location: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> WalletPassRedeemResponse:
+        """
+        Record that a wallet pass installation was scanned or redeemed. This issues a `wallet_pass_scanned` event that can trigger automations and update contact segments (for example to track store visits, event attendance or loyalty check-ins). The request body is optional; any details supplied (location, amount spent, event tag, custom data) are carried on the event.
+
+        Parameters
+        ----------
+        installation_id : str
+            Installation ID. The unique identifier of the pass installation being redeemed (as issued when the contact added the pass to their wallet).
+
+        amount_spent : typing.Optional[float]
+            Amount spent during the visit or transaction. Useful for point-of-sale integrations and purchase tracking.
+
+        custom_data : typing.Optional[typing.Dict[str, typing.Any]]
+            Arbitrary key/value pairs merged into the scan event's properties, for use in automations and segmentation (e.g. register id, cashier, department). Reserved keys take precedence over the same keys supplied here: `passId` is always set by the endpoint, and `location`, `amountSpent` and `eventTag` are replaced by the matching top-level fields when those are sent.
+
+        event_tag : typing.Optional[str]
+            Free-form tag identifying the event or context of the scan (e.g. an event name a contact attended). Useful to segment or route automations.
+
+        location : typing.Optional[str]
+            Location where the scan occurred. Can be a store name, address, or any identifier relevant to your use case.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        WalletPassRedeemResponse
+            Redemption recorded successfully.
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.wallet.redeem_wallet_pass(
+                installation_id="installationId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.redeem_wallet_pass(
+            installation_id,
+            amount_spent=amount_spent,
+            custom_data=custom_data,
+            event_tag=event_tag,
+            location=location,
+            request_options=request_options,
         )
         return _response.data

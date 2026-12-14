@@ -26,12 +26,16 @@ from ..types.order_billing import OrderBilling
 from ..types.order_identifiers import OrderIdentifiers
 from ..types.order_meta_info_value import OrderMetaInfoValue
 from ..types.order_products_item import OrderProductsItem
+from ..types.order_shipping import OrderShipping
+from ..types.wishlist_contact_identifiers import WishlistContactIdentifiers
+from ..types.wishlist_item import WishlistItem
 from .types.create_batch_order_response import CreateBatchOrderResponse
 from .types.create_product_alert_request_contact_identifiers import CreateProductAlertRequestContactIdentifiers
 from .types.create_update_batch_category_request_categories_item import CreateUpdateBatchCategoryRequestCategoriesItem
 from .types.create_update_batch_category_response import CreateUpdateBatchCategoryResponse
 from .types.create_update_batch_products_request_products_item import CreateUpdateBatchProductsRequestProductsItem
 from .types.create_update_batch_products_response import CreateUpdateBatchProductsResponse
+from .types.create_update_batch_wishlist_request_wishlists_item import CreateUpdateBatchWishlistRequestWishlistsItem
 from .types.create_update_category_response import CreateUpdateCategoryResponse
 from .types.create_update_product_request_meta_info_value import CreateUpdateProductRequestMetaInfoValue
 from .types.create_update_product_response import CreateUpdateProductResponse
@@ -55,6 +59,7 @@ from .types.get_orders_request_sort import GetOrdersRequestSort
 from .types.get_products_request_sort import GetProductsRequestSort
 from .types.get_products_request_sort_by_field import GetProductsRequestSortByField
 from .types.get_products_response import GetProductsResponse
+from .types.get_wishlists_response import GetWishlistsResponse
 from .types.set_config_display_currency_response import SetConfigDisplayCurrencyResponse
 from pydantic import ValidationError
 
@@ -824,12 +829,13 @@ class RawEcommerceClient:
         limit: typing.Optional[int] = None,
         offset: typing.Optional[int] = None,
         sort: typing.Optional[GetOrdersRequestSort] = None,
+        secondary_sort_by_modified_at: typing.Optional[bool] = None,
         modified_since: typing.Optional[str] = None,
         created_since: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.Any]:
         """
-        Get all the orders
+        Returns the orders stored in your account. Each update sent for an order (for example a status change) is returned as a separate entry, so several entries can share the same `id`.
 
         Parameters
         ----------
@@ -841,6 +847,9 @@ class RawEcommerceClient:
 
         sort : typing.Optional[GetOrdersRequestSort]
             Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed
+
+        secondary_sort_by_modified_at : typing.Optional[bool]
+            When `true`, orders with the same `createdAt` are then ordered by their `updatedAt`, in the same direction as `sort`. Use it to get a stable order when paging through the results with `limit` and `offset`. Default is `false`.
 
         modified_since : typing.Optional[str]
             Filter (urlencoded) the orders modified after a given UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). **Prefer to pass your timezone in date-time format for accurate result.**
@@ -863,6 +872,7 @@ class RawEcommerceClient:
                 "limit": limit,
                 "offset": offset,
                 "sort": sort,
+                "secondarySortByModifiedAt": secondary_sort_by_modified_at,
                 "modifiedSince": modified_since,
                 "createdSince": created_since,
             },
@@ -912,12 +922,13 @@ class RawEcommerceClient:
         billing: typing.Optional[OrderBilling] = OMIT,
         coupons: typing.Optional[typing.Sequence[str]] = OMIT,
         identifiers: typing.Optional[OrderIdentifiers] = OMIT,
-        meta_info: typing.Optional[typing.Dict[str, OrderMetaInfoValue]] = OMIT,
+        shipping: typing.Optional[OrderShipping] = OMIT,
         store_id: typing.Optional[str] = OMIT,
+        meta_info: typing.Optional[typing.Dict[str, OrderMetaInfoValue]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[None]:
         """
-        Manages the transactional status of the order
+        Creates an order or records a change to an existing order, identified by `id`. Each call is stored as a new entry for the order rather than replacing the previous one, so [Get order details](/reference/get-orders) can return several entries with the same `id` (one per status change or other update). Orders sent to this endpoint are processed as live data and can trigger automation workflows. To import past orders without triggering workflows, use [Create orders in batch](/reference/create-batch-order) with `historical: true`.
 
         Parameters
         ----------
@@ -925,7 +936,7 @@ class RawEcommerceClient:
             Total amount of the order, including all shipping expenses, tax and the price of items.
 
         created_at : str
-            Event occurrence UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when order is actually created.
+            UTC date-time when the order was created, in ISO 8601 format ending in `Z` (for example `2021-07-29T20:59:23Z`). Fractional seconds are accepted (`2021-07-29T20:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
 
         id : str
             Unique ID of the order.
@@ -936,7 +947,7 @@ class RawEcommerceClient:
             State of the order.
 
         updated_at : str
-            Event updated UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when the status of the order is actually changed/updated.
+            UTC date-time when the order status was last changed, in ISO 8601 format ending in `Z` (for example `2021-07-30T10:59:23Z`). Fractional seconds are accepted (`2021-07-30T10:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
 
         billing : typing.Optional[OrderBilling]
             Billing details of an order.
@@ -947,11 +958,14 @@ class RawEcommerceClient:
         identifiers : typing.Optional[OrderIdentifiers]
             Identifies the contact associated with the order.
 
-        meta_info : typing.Optional[typing.Dict[str, OrderMetaInfoValue]]
-            Meta data of order to store additional detail such as custom message, customer type, source.
+        shipping : typing.Optional[OrderShipping]
+            Shipping details of an order, when the recipient or ship-to address differs from billing.
 
         store_id : typing.Optional[str]
             ID of store where the order is placed
+
+        meta_info : typing.Optional[typing.Dict[str, OrderMetaInfoValue]]
+            Additional order details such as a custom message, customer type or source. Values can be strings, numbers or booleans. Strings in RFC 3339 format (for example `2021-07-29T20:59:23Z`) are stored as dates.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -974,15 +988,18 @@ class RawEcommerceClient:
                 "identifiers": convert_and_respect_annotation_metadata(
                     object_=identifiers, annotation=OrderIdentifiers, direction="write"
                 ),
-                "metaInfo": convert_and_respect_annotation_metadata(
-                    object_=meta_info, annotation=typing.Dict[str, OrderMetaInfoValue], direction="write"
-                ),
                 "products": convert_and_respect_annotation_metadata(
                     object_=products, annotation=typing.Sequence[OrderProductsItem], direction="write"
+                ),
+                "shipping": convert_and_respect_annotation_metadata(
+                    object_=shipping, annotation=OrderShipping, direction="write"
                 ),
                 "status": status,
                 "storeId": store_id,
                 "updatedAt": updated_at,
+                "metaInfo": convert_and_respect_annotation_metadata(
+                    object_=meta_info, annotation=typing.Dict[str, OrderMetaInfoValue], direction="write"
+                ),
             },
             request_options=request_options,
             omit=OMIT,
@@ -1019,7 +1036,7 @@ class RawEcommerceClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateBatchOrderResponse]:
         """
-        Create multiple orders at one time instead of one order at a time
+        Creates multiple orders in one request instead of one order at a time. Each order is stored as a new entry rather than replacing a previous order with the same `id`, so [Get order details](/reference/get-orders) can return several entries with the same `id`.
 
         Parameters
         ----------
@@ -1617,6 +1634,569 @@ class RawEcommerceClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def remove_wishlist_item(
+        self,
+        id: str,
+        product_id: str,
+        *,
+        variant_id: typing.Optional[str] = None,
+        store_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[None]:
+        """
+        Remove a product from a wishlist and generate a `wishlist_item_removed` event. The request is processed asynchronously; removing a product that is not in the wishlist has no effect.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        product_id : str
+            Product ID as saved in the shop
+
+        variant_id : typing.Optional[str]
+            ID of the variant to remove. Required when the product was added with a `variantId`.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"wishlists/{encode_path_param(id)}/items/{encode_path_param(product_id)}",
+            method="DELETE",
+            params={
+                "variantId": variant_id,
+                "storeId": store_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def add_wishlist_item(
+        self,
+        id: str,
+        *,
+        product_id: str,
+        identifiers: WishlistContactIdentifiers,
+        added_at: typing.Optional[dt.datetime] = OMIT,
+        quantity: typing.Optional[int] = OMIT,
+        variant_id: typing.Optional[str] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        store_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[None]:
+        """
+        Add a product to a wishlist of a contact. If the wishlist does not exist it is created. If the product is already in the wishlist, its quantity is updated. The request is processed asynchronously and generates a `wishlist_item_added` event when the product is new in the wishlist.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        product_id : str
+            Product ID as saved in the shop
+
+        identifiers : WishlistContactIdentifiers
+
+        added_at : typing.Optional[dt.datetime]
+            UTC date-time (YYYY-MM-DDTHH:mm:ssZ) when the product was added to the wishlist. Defaults to the time of the request.
+
+        quantity : typing.Optional[int]
+            Wished quantity
+
+        variant_id : typing.Optional[str]
+            ID of the wished variant, as saved in the shop. When set, the variant must exist as a product in your Brevo catalog.
+
+        name : typing.Optional[str]
+            Name of the wishlist. Used when the wishlist is created by this request, or to rename it.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"wishlists/{encode_path_param(id)}/items",
+            method="POST",
+            json={
+                "addedAt": added_at,
+                "productId": product_id,
+                "quantity": quantity,
+                "variantId": variant_id,
+                "identifiers": convert_and_respect_annotation_metadata(
+                    object_=identifiers, annotation=WishlistContactIdentifiers, direction="write"
+                ),
+                "name": name,
+                "storeId": store_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create_update_wishlist(
+        self,
+        id: str,
+        *,
+        identifiers: WishlistContactIdentifiers,
+        name: str,
+        historical: typing.Optional[bool] = OMIT,
+        items: typing.Optional[typing.Sequence[WishlistItem]] = OMIT,
+        store_id: typing.Optional[str] = OMIT,
+        updated_at: typing.Optional[dt.datetime] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[None]:
+        """
+        Create a wishlist for a contact, or replace it with the state sent in the request: products missing from `items` are removed from the wishlist. A contact can have several wishlists per store. The request is processed asynchronously. A `wishlist_item_added` or `wishlist_item_removed` event is generated for each product added or removed, unless `historical` is `true`.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        identifiers : WishlistContactIdentifiers
+
+        name : str
+            Name of the wishlist
+
+        historical : typing.Optional[bool]
+            Set to `true` when importing past data, so that no `wishlist_item_added` or `wishlist_item_removed` event is generated.
+
+        items : typing.Optional[typing.Sequence[WishlistItem]]
+            Complete list of the products in the wishlist (maximum 500). A product and variant pair can appear only once. Products that do not exist in your Brevo catalog are ignored.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        updated_at : typing.Optional[dt.datetime]
+            UTC date-time (YYYY-MM-DDTHH:mm:ssZ) of the last change of the wishlist in the shop. Defaults to the time of the request. A request older than the stored wishlist is ignored.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"wishlists/{encode_path_param(id)}",
+            method="PUT",
+            json={
+                "historical": historical,
+                "identifiers": convert_and_respect_annotation_metadata(
+                    object_=identifiers, annotation=WishlistContactIdentifiers, direction="write"
+                ),
+                "items": convert_and_respect_annotation_metadata(
+                    object_=items, annotation=typing.Sequence[WishlistItem], direction="write"
+                ),
+                "name": name,
+                "storeId": store_id,
+                "updatedAt": updated_at,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def delete_wishlist(
+        self, id: str, *, store_id: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[None]:
+        """
+        Delete a wishlist and its products. A `wishlist_item_removed` event is generated for each product of the wishlist. The request is processed asynchronously; deleting a wishlist that does not exist has no effect.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"wishlists/{encode_path_param(id)}",
+            method="DELETE",
+            params={
+                "storeId": store_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def create_update_batch_wishlist(
+        self,
+        *,
+        wishlists: typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[None]:
+        """
+        Create or replace up to 100 wishlists in one request. Each wishlist follows the same rules as `PUT /wishlists/{id}`. The request is processed asynchronously.
+
+        Parameters
+        ----------
+        wishlists : typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem]
+            Array of wishlists (1 to 100)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "wishlists/batch",
+            method="POST",
+            json={
+                "wishlists": convert_and_respect_annotation_metadata(
+                    object_=wishlists,
+                    annotation=typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem],
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_wishlists(
+        self,
+        *,
+        email_id: typing.Optional[str] = None,
+        phone_id: typing.Optional[str] = None,
+        ext_id: typing.Optional[str] = None,
+        store_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[GetWishlistsResponse]:
+        """
+        Return all the wishlists of a contact with their products, optionally limited to one store. Returns an empty list when the contact is unknown or has no wishlist.
+
+        Parameters
+        ----------
+        email_id : typing.Optional[str]
+            Email address of the contact. At least one of `email_id`, `phone_id` or `ext_id` is required.
+
+        phone_id : typing.Optional[str]
+            Phone number of the contact, with country code
+
+        ext_id : typing.Optional[str]
+            Contact ID in your system
+
+        store_id : typing.Optional[str]
+            Return only the wishlists of this store
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetWishlistsResponse]
+            Wishlists of the contact
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "wishlists",
+            method="GET",
+            params={
+                "email_id": email_id,
+                "phone_id": phone_id,
+                "ext_id": ext_id,
+                "storeId": store_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetWishlistsResponse,
+                    construct_type(
+                        type_=GetWishlistsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -2398,12 +2978,13 @@ class AsyncRawEcommerceClient:
         limit: typing.Optional[int] = None,
         offset: typing.Optional[int] = None,
         sort: typing.Optional[GetOrdersRequestSort] = None,
+        secondary_sort_by_modified_at: typing.Optional[bool] = None,
         modified_since: typing.Optional[str] = None,
         created_since: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.Any]:
         """
-        Get all the orders
+        Returns the orders stored in your account. Each update sent for an order (for example a status change) is returned as a separate entry, so several entries can share the same `id`.
 
         Parameters
         ----------
@@ -2415,6 +2996,9 @@ class AsyncRawEcommerceClient:
 
         sort : typing.Optional[GetOrdersRequestSort]
             Sort the results in the ascending/descending order of record creation. Default order is **descending** if `sort` is not passed
+
+        secondary_sort_by_modified_at : typing.Optional[bool]
+            When `true`, orders with the same `createdAt` are then ordered by their `updatedAt`, in the same direction as `sort`. Use it to get a stable order when paging through the results with `limit` and `offset`. Default is `false`.
 
         modified_since : typing.Optional[str]
             Filter (urlencoded) the orders modified after a given UTC date-time (YYYY-MM-DDTHH:mm:ss.SSSZ). **Prefer to pass your timezone in date-time format for accurate result.**
@@ -2437,6 +3021,7 @@ class AsyncRawEcommerceClient:
                 "limit": limit,
                 "offset": offset,
                 "sort": sort,
+                "secondarySortByModifiedAt": secondary_sort_by_modified_at,
                 "modifiedSince": modified_since,
                 "createdSince": created_since,
             },
@@ -2486,12 +3071,13 @@ class AsyncRawEcommerceClient:
         billing: typing.Optional[OrderBilling] = OMIT,
         coupons: typing.Optional[typing.Sequence[str]] = OMIT,
         identifiers: typing.Optional[OrderIdentifiers] = OMIT,
-        meta_info: typing.Optional[typing.Dict[str, OrderMetaInfoValue]] = OMIT,
+        shipping: typing.Optional[OrderShipping] = OMIT,
         store_id: typing.Optional[str] = OMIT,
+        meta_info: typing.Optional[typing.Dict[str, OrderMetaInfoValue]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[None]:
         """
-        Manages the transactional status of the order
+        Creates an order or records a change to an existing order, identified by `id`. Each call is stored as a new entry for the order rather than replacing the previous one, so [Get order details](/reference/get-orders) can return several entries with the same `id` (one per status change or other update). Orders sent to this endpoint are processed as live data and can trigger automation workflows. To import past orders without triggering workflows, use [Create orders in batch](/reference/create-batch-order) with `historical: true`.
 
         Parameters
         ----------
@@ -2499,7 +3085,7 @@ class AsyncRawEcommerceClient:
             Total amount of the order, including all shipping expenses, tax and the price of items.
 
         created_at : str
-            Event occurrence UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when order is actually created.
+            UTC date-time when the order was created, in ISO 8601 format ending in `Z` (for example `2021-07-29T20:59:23Z`). Fractional seconds are accepted (`2021-07-29T20:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
 
         id : str
             Unique ID of the order.
@@ -2510,7 +3096,7 @@ class AsyncRawEcommerceClient:
             State of the order.
 
         updated_at : str
-            Event updated UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when the status of the order is actually changed/updated.
+            UTC date-time when the order status was last changed, in ISO 8601 format ending in `Z` (for example `2021-07-30T10:59:23Z`). Fractional seconds are accepted (`2021-07-30T10:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
 
         billing : typing.Optional[OrderBilling]
             Billing details of an order.
@@ -2521,11 +3107,14 @@ class AsyncRawEcommerceClient:
         identifiers : typing.Optional[OrderIdentifiers]
             Identifies the contact associated with the order.
 
-        meta_info : typing.Optional[typing.Dict[str, OrderMetaInfoValue]]
-            Meta data of order to store additional detail such as custom message, customer type, source.
+        shipping : typing.Optional[OrderShipping]
+            Shipping details of an order, when the recipient or ship-to address differs from billing.
 
         store_id : typing.Optional[str]
             ID of store where the order is placed
+
+        meta_info : typing.Optional[typing.Dict[str, OrderMetaInfoValue]]
+            Additional order details such as a custom message, customer type or source. Values can be strings, numbers or booleans. Strings in RFC 3339 format (for example `2021-07-29T20:59:23Z`) are stored as dates.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2548,15 +3137,18 @@ class AsyncRawEcommerceClient:
                 "identifiers": convert_and_respect_annotation_metadata(
                     object_=identifiers, annotation=OrderIdentifiers, direction="write"
                 ),
-                "metaInfo": convert_and_respect_annotation_metadata(
-                    object_=meta_info, annotation=typing.Dict[str, OrderMetaInfoValue], direction="write"
-                ),
                 "products": convert_and_respect_annotation_metadata(
                     object_=products, annotation=typing.Sequence[OrderProductsItem], direction="write"
+                ),
+                "shipping": convert_and_respect_annotation_metadata(
+                    object_=shipping, annotation=OrderShipping, direction="write"
                 ),
                 "status": status,
                 "storeId": store_id,
                 "updatedAt": updated_at,
+                "metaInfo": convert_and_respect_annotation_metadata(
+                    object_=meta_info, annotation=typing.Dict[str, OrderMetaInfoValue], direction="write"
+                ),
             },
             request_options=request_options,
             omit=OMIT,
@@ -2593,7 +3185,7 @@ class AsyncRawEcommerceClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateBatchOrderResponse]:
         """
-        Create multiple orders at one time instead of one order at a time
+        Creates multiple orders in one request instead of one order at a time. Each order is stored as a new entry rather than replacing a previous order with the same `id`, so [Get order details](/reference/get-orders) can return several entries with the same `id`.
 
         Parameters
         ----------
@@ -3191,6 +3783,569 @@ class AsyncRawEcommerceClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def remove_wishlist_item(
+        self,
+        id: str,
+        product_id: str,
+        *,
+        variant_id: typing.Optional[str] = None,
+        store_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[None]:
+        """
+        Remove a product from a wishlist and generate a `wishlist_item_removed` event. The request is processed asynchronously; removing a product that is not in the wishlist has no effect.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        product_id : str
+            Product ID as saved in the shop
+
+        variant_id : typing.Optional[str]
+            ID of the variant to remove. Required when the product was added with a `variantId`.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"wishlists/{encode_path_param(id)}/items/{encode_path_param(product_id)}",
+            method="DELETE",
+            params={
+                "variantId": variant_id,
+                "storeId": store_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def add_wishlist_item(
+        self,
+        id: str,
+        *,
+        product_id: str,
+        identifiers: WishlistContactIdentifiers,
+        added_at: typing.Optional[dt.datetime] = OMIT,
+        quantity: typing.Optional[int] = OMIT,
+        variant_id: typing.Optional[str] = OMIT,
+        name: typing.Optional[str] = OMIT,
+        store_id: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[None]:
+        """
+        Add a product to a wishlist of a contact. If the wishlist does not exist it is created. If the product is already in the wishlist, its quantity is updated. The request is processed asynchronously and generates a `wishlist_item_added` event when the product is new in the wishlist.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        product_id : str
+            Product ID as saved in the shop
+
+        identifiers : WishlistContactIdentifiers
+
+        added_at : typing.Optional[dt.datetime]
+            UTC date-time (YYYY-MM-DDTHH:mm:ssZ) when the product was added to the wishlist. Defaults to the time of the request.
+
+        quantity : typing.Optional[int]
+            Wished quantity
+
+        variant_id : typing.Optional[str]
+            ID of the wished variant, as saved in the shop. When set, the variant must exist as a product in your Brevo catalog.
+
+        name : typing.Optional[str]
+            Name of the wishlist. Used when the wishlist is created by this request, or to rename it.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"wishlists/{encode_path_param(id)}/items",
+            method="POST",
+            json={
+                "addedAt": added_at,
+                "productId": product_id,
+                "quantity": quantity,
+                "variantId": variant_id,
+                "identifiers": convert_and_respect_annotation_metadata(
+                    object_=identifiers, annotation=WishlistContactIdentifiers, direction="write"
+                ),
+                "name": name,
+                "storeId": store_id,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_update_wishlist(
+        self,
+        id: str,
+        *,
+        identifiers: WishlistContactIdentifiers,
+        name: str,
+        historical: typing.Optional[bool] = OMIT,
+        items: typing.Optional[typing.Sequence[WishlistItem]] = OMIT,
+        store_id: typing.Optional[str] = OMIT,
+        updated_at: typing.Optional[dt.datetime] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[None]:
+        """
+        Create a wishlist for a contact, or replace it with the state sent in the request: products missing from `items` are removed from the wishlist. A contact can have several wishlists per store. The request is processed asynchronously. A `wishlist_item_added` or `wishlist_item_removed` event is generated for each product added or removed, unless `historical` is `true`.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        identifiers : WishlistContactIdentifiers
+
+        name : str
+            Name of the wishlist
+
+        historical : typing.Optional[bool]
+            Set to `true` when importing past data, so that no `wishlist_item_added` or `wishlist_item_removed` event is generated.
+
+        items : typing.Optional[typing.Sequence[WishlistItem]]
+            Complete list of the products in the wishlist (maximum 500). A product and variant pair can appear only once. Products that do not exist in your Brevo catalog are ignored.
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        updated_at : typing.Optional[dt.datetime]
+            UTC date-time (YYYY-MM-DDTHH:mm:ssZ) of the last change of the wishlist in the shop. Defaults to the time of the request. A request older than the stored wishlist is ignored.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"wishlists/{encode_path_param(id)}",
+            method="PUT",
+            json={
+                "historical": historical,
+                "identifiers": convert_and_respect_annotation_metadata(
+                    object_=identifiers, annotation=WishlistContactIdentifiers, direction="write"
+                ),
+                "items": convert_and_respect_annotation_metadata(
+                    object_=items, annotation=typing.Sequence[WishlistItem], direction="write"
+                ),
+                "name": name,
+                "storeId": store_id,
+                "updatedAt": updated_at,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def delete_wishlist(
+        self, id: str, *, store_id: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[None]:
+        """
+        Delete a wishlist and its products. A `wishlist_item_removed` event is generated for each product of the wishlist. The request is processed asynchronously; deleting a wishlist that does not exist has no effect.
+
+        Parameters
+        ----------
+        id : str
+            Wishlist ID as saved in the shop
+
+        store_id : typing.Optional[str]
+            ID of the store the wishlist belongs to
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"wishlists/{encode_path_param(id)}",
+            method="DELETE",
+            params={
+                "storeId": store_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_update_batch_wishlist(
+        self,
+        *,
+        wishlists: typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem],
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[None]:
+        """
+        Create or replace up to 100 wishlists in one request. Each wishlist follows the same rules as `PUT /wishlists/{id}`. The request is processed asynchronously.
+
+        Parameters
+        ----------
+        wishlists : typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem]
+            Array of wishlists (1 to 100)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "wishlists/batch",
+            method="POST",
+            json={
+                "wishlists": convert_and_respect_annotation_metadata(
+                    object_=wishlists,
+                    annotation=typing.Sequence[CreateUpdateBatchWishlistRequestWishlistsItem],
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_wishlists(
+        self,
+        *,
+        email_id: typing.Optional[str] = None,
+        phone_id: typing.Optional[str] = None,
+        ext_id: typing.Optional[str] = None,
+        store_id: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[GetWishlistsResponse]:
+        """
+        Return all the wishlists of a contact with their products, optionally limited to one store. Returns an empty list when the contact is unknown or has no wishlist.
+
+        Parameters
+        ----------
+        email_id : typing.Optional[str]
+            Email address of the contact. At least one of `email_id`, `phone_id` or `ext_id` is required.
+
+        phone_id : typing.Optional[str]
+            Phone number of the contact, with country code
+
+        ext_id : typing.Optional[str]
+            Contact ID in your system
+
+        store_id : typing.Optional[str]
+            Return only the wishlists of this store
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetWishlistsResponse]
+            Wishlists of the contact
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "wishlists",
+            method="GET",
+            params={
+                "email_id": email_id,
+                "phone_id": phone_id,
+                "ext_id": ext_id,
+                "storeId": store_id,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetWishlistsResponse,
+                    construct_type(
+                        type_=GetWishlistsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

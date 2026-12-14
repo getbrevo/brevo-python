@@ -11,6 +11,7 @@ from .order_billing import OrderBilling
 from .order_identifiers import OrderIdentifiers
 from .order_meta_info_value import OrderMetaInfoValue
 from .order_products_item import OrderProductsItem
+from .order_shipping import OrderShipping
 
 
 class Order(UncheckedBaseModel):
@@ -34,11 +35,11 @@ class Order(UncheckedBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(
             alias="createdAt",
-            description="Event occurrence UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when order is actually created.",
+            description="UTC date-time when the order was created, in ISO 8601 format ending in `Z` (for example `2021-07-29T20:59:23Z`). Fractional seconds are accepted (`2021-07-29T20:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.",
         ),
     ]
     """
-    Event occurrence UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when order is actually created.
+    UTC date-time when the order was created, in ISO 8601 format ending in `Z` (for example `2021-07-29T20:59:23Z`). Fractional seconds are accepted (`2021-07-29T20:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
     """
 
     id: str = pydantic.Field()
@@ -51,19 +52,12 @@ class Order(UncheckedBaseModel):
     Identifies the contact associated with the order.
     """
 
-    meta_info: typing_extensions.Annotated[
-        typing.Optional[typing.Dict[str, OrderMetaInfoValue]],
-        FieldMetadata(alias="metaInfo"),
-        pydantic.Field(
-            alias="metaInfo",
-            description="Meta data of order to store additional detail such as custom message, customer type, source.",
-        ),
-    ] = None
+    products: typing.List[OrderProductsItem]
+    shipping: typing.Optional[OrderShipping] = pydantic.Field(default=None)
     """
-    Meta data of order to store additional detail such as custom message, customer type, source.
+    Shipping details of an order, when the recipient or ship-to address differs from billing.
     """
 
-    products: typing.List[OrderProductsItem]
     status: str = pydantic.Field()
     """
     State of the order.
@@ -83,11 +77,23 @@ class Order(UncheckedBaseModel):
         FieldMetadata(alias="updatedAt"),
         pydantic.Field(
             alias="updatedAt",
-            description="Event updated UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when the status of the order is actually changed/updated.",
+            description="UTC date-time when the order status was last changed, in ISO 8601 format ending in `Z` (for example `2021-07-30T10:59:23Z`). Fractional seconds are accepted (`2021-07-30T10:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.",
         ),
     ]
     """
-    Event updated UTC date-time (YYYY-MM-DDTHH:mm:ssZ), when the status of the order is actually changed/updated.
+    UTC date-time when the order status was last changed, in ISO 8601 format ending in `Z` (for example `2021-07-30T10:59:23Z`). Fractional seconds are accepted (`2021-07-30T10:59:23.383Z`). Timezone offsets such as `+01:00` are not supported: convert the date to UTC first.
+    """
+
+    meta_info: typing_extensions.Annotated[
+        typing.Optional[typing.Dict[str, OrderMetaInfoValue]],
+        FieldMetadata(alias="metaInfo"),
+        pydantic.Field(
+            alias="metaInfo",
+            description="Additional order details such as a custom message, customer type or source. Values can be strings, numbers or booleans. Strings in RFC 3339 format (for example `2021-07-29T20:59:23Z`) are stored as dates.",
+        ),
+    ] = None
+    """
+    Additional order details such as a custom message, customer type or source. Values can be strings, numbers or booleans. Strings in RFC 3339 format (for example `2021-07-29T20:59:23Z`) are stored as dates.
     """
 
     if IS_PYDANTIC_V2:

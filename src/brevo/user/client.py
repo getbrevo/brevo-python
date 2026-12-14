@@ -6,13 +6,18 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.inviteuser_privileges_item import InviteuserPrivilegesItem
 from .raw_client import AsyncRawUserClient, RawUserClient
+from .types.create_custom_role_request_privileges_item import CreateCustomRoleRequestPrivilegesItem
+from .types.create_custom_role_response import CreateCustomRoleResponse
 from .types.edit_user_permission_response import EditUserPermissionResponse
+from .types.get_custom_role_response import GetCustomRoleResponse
+from .types.get_custom_roles_response import GetCustomRolesResponse
 from .types.get_invited_users_list_response import GetInvitedUsersListResponse
 from .types.get_user_permission_response import GetUserPermissionResponse
 from .types.inviteuser_response import InviteuserResponse
 from .types.put_revoke_user_permission_response import PutRevokeUserPermissionResponse
 from .types.putresendcancelinvitation_request_action import PutresendcancelinvitationRequestAction
 from .types.putresendcancelinvitation_response import PutresendcancelinvitationResponse
+from .types.update_custom_role_request_privileges_item import UpdateCustomRoleRequestPrivilegesItem
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -32,6 +37,218 @@ class UserClient:
         RawUserClient
         """
         return self._raw_client
+
+    def get_custom_roles(
+        self,
+        *,
+        page: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        search: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetCustomRolesResponse:
+        """
+        Returns the custom roles of the organization. Available for enterprise sub-accounts only.
+
+        Parameters
+        ----------
+        page : typing.Optional[int]
+            Page number.
+
+        limit : typing.Optional[int]
+            Number of roles per page.
+
+        search : typing.Optional[str]
+            Filter roles by name.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetCustomRolesResponse
+            Custom roles
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.user.get_custom_roles()
+        """
+        _response = self._raw_client.get_custom_roles(
+            page=page, limit=limit, search=search, request_options=request_options
+        )
+        return _response.data
+
+    def create_custom_role(
+        self,
+        *,
+        name: str,
+        all_features_access: typing.Optional[bool] = OMIT,
+        privileges: typing.Optional[typing.Sequence[CreateCustomRoleRequestPrivilegesItem]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateCustomRoleResponse:
+        """
+        Creates a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.
+
+        Parameters
+        ----------
+        name : str
+            Name of the role. Must be unique in the organization.
+
+        all_features_access : typing.Optional[bool]
+            Grant every feature available to the organization. When `true`, `privileges` is ignored.
+
+        privileges : typing.Optional[typing.Sequence[CreateCustomRoleRequestPrivilegesItem]]
+            Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateCustomRoleResponse
+            Role created
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.user.create_custom_role(
+            name="Campaign manager",
+        )
+        """
+        _response = self._raw_client.create_custom_role(
+            name=name, all_features_access=all_features_access, privileges=privileges, request_options=request_options
+        )
+        return _response.data
+
+    def get_custom_role(
+        self, role_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetCustomRoleResponse:
+        """
+        Returns a custom role and its permissions. Available for enterprise sub-accounts only.
+
+        Parameters
+        ----------
+        role_id : str
+            ID of the role.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetCustomRoleResponse
+            Custom role
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.user.get_custom_role(
+            role_id="roleId",
+        )
+        """
+        _response = self._raw_client.get_custom_role(role_id, request_options=request_options)
+        return _response.data
+
+    def update_custom_role(
+        self,
+        role_id: str,
+        *,
+        name: str,
+        all_features_access: typing.Optional[bool] = OMIT,
+        privileges: typing.Optional[typing.Sequence[UpdateCustomRoleRequestPrivilegesItem]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Replaces the name and permissions of a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.
+
+        Parameters
+        ----------
+        role_id : str
+            ID of the role.
+
+        name : str
+            Name of the role. Must be unique in the organization.
+
+        all_features_access : typing.Optional[bool]
+            Grant every feature available to the organization. When `true`, `privileges` is ignored.
+
+        privileges : typing.Optional[typing.Sequence[UpdateCustomRoleRequestPrivilegesItem]]
+            Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.user.update_custom_role(
+            role_id="roleId",
+            name="Campaign manager",
+        )
+        """
+        _response = self._raw_client.update_custom_role(
+            role_id,
+            name=name,
+            all_features_access=all_features_access,
+            privileges=privileges,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def delete_custom_role(self, role_id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Deletes a custom role. A role assigned to users or pending invitations cannot be deleted. Available for enterprise sub-accounts only.
+
+        Parameters
+        ----------
+        role_id : str
+            ID of the role.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.user.delete_custom_role(
+            role_id="roleId",
+        )
+        """
+        _response = self._raw_client.delete_custom_role(role_id, request_options=request_options)
+        return _response.data
 
     def get_invited_users_list(
         self, *, request_options: typing.Optional[RequestOptions] = None
@@ -416,6 +633,260 @@ class AsyncUserClient:
         AsyncRawUserClient
         """
         return self._raw_client
+
+    async def get_custom_roles(
+        self,
+        *,
+        page: typing.Optional[int] = None,
+        limit: typing.Optional[int] = None,
+        search: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetCustomRolesResponse:
+        """
+        Returns the custom roles of the organization. Available for enterprise sub-accounts only.
+
+        Parameters
+        ----------
+        page : typing.Optional[int]
+            Page number.
+
+        limit : typing.Optional[int]
+            Number of roles per page.
+
+        search : typing.Optional[str]
+            Filter roles by name.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetCustomRolesResponse
+            Custom roles
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.user.get_custom_roles()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_custom_roles(
+            page=page, limit=limit, search=search, request_options=request_options
+        )
+        return _response.data
+
+    async def create_custom_role(
+        self,
+        *,
+        name: str,
+        all_features_access: typing.Optional[bool] = OMIT,
+        privileges: typing.Optional[typing.Sequence[CreateCustomRoleRequestPrivilegesItem]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateCustomRoleResponse:
+        """
+        Creates a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.
+
+        Parameters
+        ----------
+        name : str
+            Name of the role. Must be unique in the organization.
+
+        all_features_access : typing.Optional[bool]
+            Grant every feature available to the organization. When `true`, `privileges` is ignored.
+
+        privileges : typing.Optional[typing.Sequence[CreateCustomRoleRequestPrivilegesItem]]
+            Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateCustomRoleResponse
+            Role created
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.user.create_custom_role(
+                name="Campaign manager",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_custom_role(
+            name=name, all_features_access=all_features_access, privileges=privileges, request_options=request_options
+        )
+        return _response.data
+
+    async def get_custom_role(
+        self, role_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetCustomRoleResponse:
+        """
+        Returns a custom role and its permissions. Available for enterprise sub-accounts only.
+
+        Parameters
+        ----------
+        role_id : str
+            ID of the role.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetCustomRoleResponse
+            Custom role
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.user.get_custom_role(
+                role_id="roleId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_custom_role(role_id, request_options=request_options)
+        return _response.data
+
+    async def update_custom_role(
+        self,
+        role_id: str,
+        *,
+        name: str,
+        all_features_access: typing.Optional[bool] = OMIT,
+        privileges: typing.Optional[typing.Sequence[UpdateCustomRoleRequestPrivilegesItem]] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Replaces the name and permissions of a custom role. Available for enterprise sub-accounts only. Permissions on product areas the organization cannot use are rejected with `invalid_privileges`.
+
+        Parameters
+        ----------
+        role_id : str
+            ID of the role.
+
+        name : str
+            Name of the role. Must be unique in the organization.
+
+        all_features_access : typing.Optional[bool]
+            Grant every feature available to the organization. When `true`, `privileges` is ignored.
+
+        privileges : typing.Optional[typing.Sequence[UpdateCustomRoleRequestPrivilegesItem]]
+            Feature permissions of the role. Required when `all_features_access` is `false`. Features and permissions are the same as for inviting a user.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.user.update_custom_role(
+                role_id="roleId",
+                name="Campaign manager",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_custom_role(
+            role_id,
+            name=name,
+            all_features_access=all_features_access,
+            privileges=privileges,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def delete_custom_role(
+        self, role_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> None:
+        """
+        Deletes a custom role. A role assigned to users or pending invitations cannot be deleted. Available for enterprise sub-accounts only.
+
+        Parameters
+        ----------
+        role_id : str
+            ID of the role.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.user.delete_custom_role(
+                role_id="roleId",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_custom_role(role_id, request_options=request_options)
+        return _response.data
 
     async def get_invited_users_list(
         self, *, request_options: typing.Optional[RequestOptions] = None

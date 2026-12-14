@@ -26,6 +26,11 @@ class OrderProductsItem(UncheckedBaseModel):
     ID of the product.
     """
 
+    sku: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Stock Keeping Unit identifier for the product line item. Stored as sent: it is not matched against the product catalog.
+    """
+
     variant_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="variantId"),
