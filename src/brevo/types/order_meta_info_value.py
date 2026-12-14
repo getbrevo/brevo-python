@@ -2,4 +2,4 @@
 
 import typing
 
-OrderMetaInfoValue = typing.Union[str, int, bool]
+OrderMetaInfoValue = typing.Union[str, float, bool]

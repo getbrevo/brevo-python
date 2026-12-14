@@ -7,7 +7,13 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CreateCustomRoleRequestPrivilegesItem,
+        CreateCustomRoleResponse,
         EditUserPermissionResponse,
+        GetCustomRoleResponse,
+        GetCustomRoleResponsePrivilegesItem,
+        GetCustomRolesResponse,
+        GetCustomRolesResponseRolesItem,
         GetInvitedUsersListResponse,
         GetInvitedUsersListResponseUsersItem,
         GetInvitedUsersListResponseUsersItemFeatureAccess,
@@ -17,9 +23,16 @@ if typing.TYPE_CHECKING:
         PutRevokeUserPermissionResponse,
         PutresendcancelinvitationRequestAction,
         PutresendcancelinvitationResponse,
+        UpdateCustomRoleRequestPrivilegesItem,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateCustomRoleRequestPrivilegesItem": ".types",
+    "CreateCustomRoleResponse": ".types",
     "EditUserPermissionResponse": ".types",
+    "GetCustomRoleResponse": ".types",
+    "GetCustomRoleResponsePrivilegesItem": ".types",
+    "GetCustomRolesResponse": ".types",
+    "GetCustomRolesResponseRolesItem": ".types",
     "GetInvitedUsersListResponse": ".types",
     "GetInvitedUsersListResponseUsersItem": ".types",
     "GetInvitedUsersListResponseUsersItemFeatureAccess": ".types",
@@ -29,6 +42,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PutRevokeUserPermissionResponse": ".types",
     "PutresendcancelinvitationRequestAction": ".types",
     "PutresendcancelinvitationResponse": ".types",
+    "UpdateCustomRoleRequestPrivilegesItem": ".types",
 }
 
 
@@ -54,7 +68,13 @@ def __dir__():
 
 
 __all__ = [
+    "CreateCustomRoleRequestPrivilegesItem",
+    "CreateCustomRoleResponse",
     "EditUserPermissionResponse",
+    "GetCustomRoleResponse",
+    "GetCustomRoleResponsePrivilegesItem",
+    "GetCustomRolesResponse",
+    "GetCustomRolesResponseRolesItem",
     "GetInvitedUsersListResponse",
     "GetInvitedUsersListResponseUsersItem",
     "GetInvitedUsersListResponseUsersItemFeatureAccess",
@@ -64,4 +84,5 @@ __all__ = [
     "PutRevokeUserPermissionResponse",
     "PutresendcancelinvitationRequestAction",
     "PutresendcancelinvitationResponse",
+    "UpdateCustomRoleRequestPrivilegesItem",
 ]

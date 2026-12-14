@@ -18,10 +18,10 @@
       "skip_validation": true
     }
   },
-  "originGitCommit": "550dc9c7e466937a6868ed4b492af3966b0f4f22",
+  "originGitCommit": "2245c63fdb040805765bdb224b18244003a2d670",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "5.1.0",
+  "requestedVersion": "5.1.2",
   "ciProvider": "github",
-  "sdkVersion": "5.1.0"
+  "sdkVersion": "5.1.2"
 }

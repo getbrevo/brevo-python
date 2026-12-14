@@ -32,6 +32,18 @@ class SendTransacEmailRequestMessageVersionsItemBccItem(UncheckedBaseModel):
     Display name of the BCC recipient. Maximum length is 70 characters.
     """
 
+    remove_tracking_pixel: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="removeTrackingPixel"),
+        pydantic.Field(
+            alias="removeTrackingPixel",
+            description="Pass `true` to send the recipient in bcc no open pixel, so no open is recorded for them, not even in aggregate statistics. Only available to Enterprise plans: for other accounts the field is accepted but ignored. Considered only if the recipient is not tracked: `contactPixelTrackingConsent` is `false`, or not passed and your account does not track unknown-consent contacts. Click tracking is unchanged. If `false` or not passed, the open pixel is added as usual. A value other than `true`/`false` is rejected.",
+        ),
+    ] = None
+    """
+    Pass `true` to send the recipient in bcc no open pixel, so no open is recorded for them, not even in aggregate statistics. Only available to Enterprise plans: for other accounts the field is accepted but ignored. Considered only if the recipient is not tracked: `contactPixelTrackingConsent` is `false`, or not passed and your account does not track unknown-consent contacts. Click tracking is unchanged. If `false` or not passed, the open pixel is added as usual. A value other than `true`/`false` is rejected.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

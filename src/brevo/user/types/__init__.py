@@ -6,7 +6,13 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .create_custom_role_request_privileges_item import CreateCustomRoleRequestPrivilegesItem
+    from .create_custom_role_response import CreateCustomRoleResponse
     from .edit_user_permission_response import EditUserPermissionResponse
+    from .get_custom_role_response import GetCustomRoleResponse
+    from .get_custom_role_response_privileges_item import GetCustomRoleResponsePrivilegesItem
+    from .get_custom_roles_response import GetCustomRolesResponse
+    from .get_custom_roles_response_roles_item import GetCustomRolesResponseRolesItem
     from .get_invited_users_list_response import GetInvitedUsersListResponse
     from .get_invited_users_list_response_users_item import GetInvitedUsersListResponseUsersItem
     from .get_invited_users_list_response_users_item_feature_access import (
@@ -18,8 +24,15 @@ if typing.TYPE_CHECKING:
     from .put_revoke_user_permission_response import PutRevokeUserPermissionResponse
     from .putresendcancelinvitation_request_action import PutresendcancelinvitationRequestAction
     from .putresendcancelinvitation_response import PutresendcancelinvitationResponse
+    from .update_custom_role_request_privileges_item import UpdateCustomRoleRequestPrivilegesItem
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateCustomRoleRequestPrivilegesItem": ".create_custom_role_request_privileges_item",
+    "CreateCustomRoleResponse": ".create_custom_role_response",
     "EditUserPermissionResponse": ".edit_user_permission_response",
+    "GetCustomRoleResponse": ".get_custom_role_response",
+    "GetCustomRoleResponsePrivilegesItem": ".get_custom_role_response_privileges_item",
+    "GetCustomRolesResponse": ".get_custom_roles_response",
+    "GetCustomRolesResponseRolesItem": ".get_custom_roles_response_roles_item",
     "GetInvitedUsersListResponse": ".get_invited_users_list_response",
     "GetInvitedUsersListResponseUsersItem": ".get_invited_users_list_response_users_item",
     "GetInvitedUsersListResponseUsersItemFeatureAccess": ".get_invited_users_list_response_users_item_feature_access",
@@ -29,6 +42,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PutRevokeUserPermissionResponse": ".put_revoke_user_permission_response",
     "PutresendcancelinvitationRequestAction": ".putresendcancelinvitation_request_action",
     "PutresendcancelinvitationResponse": ".putresendcancelinvitation_response",
+    "UpdateCustomRoleRequestPrivilegesItem": ".update_custom_role_request_privileges_item",
 }
 
 
@@ -54,7 +68,13 @@ def __dir__():
 
 
 __all__ = [
+    "CreateCustomRoleRequestPrivilegesItem",
+    "CreateCustomRoleResponse",
     "EditUserPermissionResponse",
+    "GetCustomRoleResponse",
+    "GetCustomRoleResponsePrivilegesItem",
+    "GetCustomRolesResponse",
+    "GetCustomRolesResponseRolesItem",
     "GetInvitedUsersListResponse",
     "GetInvitedUsersListResponseUsersItem",
     "GetInvitedUsersListResponseUsersItemFeatureAccess",
@@ -64,4 +84,5 @@ __all__ = [
     "PutRevokeUserPermissionResponse",
     "PutresendcancelinvitationRequestAction",
     "PutresendcancelinvitationResponse",
+    "UpdateCustomRoleRequestPrivilegesItem",
 ]

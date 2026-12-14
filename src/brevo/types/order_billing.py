@@ -57,15 +57,15 @@ class OrderBilling(UncheckedBaseModel):
     post_code: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="postCode"),
-        pydantic.Field(alias="postCode", description="Postcode for delivery and billing."),
+        pydantic.Field(alias="postCode", description="Billing postcode."),
     ] = None
     """
-    Postcode for delivery and billing.
+    Billing postcode.
     """
 
     region: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Exact region (state/province) for delivery and billing.
+    Exact region (state/province) for billing.
     """
 
     if IS_PYDANTIC_V2:
