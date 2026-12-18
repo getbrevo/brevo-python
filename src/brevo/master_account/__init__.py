@@ -7,6 +7,10 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CreateSubAccountApiKeyRequestAccessMode,
+        CreateSubAccountApiKeyRequestPrivilegesItem,
+        CreateSubAccountApiKeyRequestPrivilegesItemAction,
+        DeleteSubAccountApiKeyResponse,
         GetCorporateGroupIdResponse,
         GetCorporateGroupIdResponseGroup,
         GetCorporateGroupIdResponseSubAccountsItem,
@@ -62,8 +66,16 @@ if typing.TYPE_CHECKING:
         PutCorporateUserEmailPermissionsRequestPrivilegesItemPermissionsItem,
         PutCorporateUserInvitationActionEmailRequestAction,
         PutCorporateUserInvitationActionEmailResponse,
+        UpdateSubAccountApiKeyRequestAccessMode,
+        UpdateSubAccountApiKeyRequestPrivilegesItem,
+        UpdateSubAccountApiKeyRequestPrivilegesItemAction,
+        UpdateSubAccountApiKeyRequestStatus,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateSubAccountApiKeyRequestAccessMode": ".types",
+    "CreateSubAccountApiKeyRequestPrivilegesItem": ".types",
+    "CreateSubAccountApiKeyRequestPrivilegesItemAction": ".types",
+    "DeleteSubAccountApiKeyResponse": ".types",
     "GetCorporateGroupIdResponse": ".types",
     "GetCorporateGroupIdResponseGroup": ".types",
     "GetCorporateGroupIdResponseSubAccountsItem": ".types",
@@ -119,6 +131,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PutCorporateUserEmailPermissionsRequestPrivilegesItemPermissionsItem": ".types",
     "PutCorporateUserInvitationActionEmailRequestAction": ".types",
     "PutCorporateUserInvitationActionEmailResponse": ".types",
+    "UpdateSubAccountApiKeyRequestAccessMode": ".types",
+    "UpdateSubAccountApiKeyRequestPrivilegesItem": ".types",
+    "UpdateSubAccountApiKeyRequestPrivilegesItemAction": ".types",
+    "UpdateSubAccountApiKeyRequestStatus": ".types",
 }
 
 
@@ -144,6 +160,10 @@ def __dir__():
 
 
 __all__ = [
+    "CreateSubAccountApiKeyRequestAccessMode",
+    "CreateSubAccountApiKeyRequestPrivilegesItem",
+    "CreateSubAccountApiKeyRequestPrivilegesItemAction",
+    "DeleteSubAccountApiKeyResponse",
     "GetCorporateGroupIdResponse",
     "GetCorporateGroupIdResponseGroup",
     "GetCorporateGroupIdResponseSubAccountsItem",
@@ -199,4 +219,8 @@ __all__ = [
     "PutCorporateUserEmailPermissionsRequestPrivilegesItemPermissionsItem",
     "PutCorporateUserInvitationActionEmailRequestAction",
     "PutCorporateUserInvitationActionEmailResponse",
+    "UpdateSubAccountApiKeyRequestAccessMode",
+    "UpdateSubAccountApiKeyRequestPrivilegesItem",
+    "UpdateSubAccountApiKeyRequestPrivilegesItemAction",
+    "UpdateSubAccountApiKeyRequestStatus",
 ]

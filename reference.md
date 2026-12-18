@@ -2030,6 +2030,473 @@ client.master_account.update_sub_account_plan(
 </dl>
 </details>
 
+<details><summary><code>client.master_account.<a href="src/brevo/master_account/client.py">list_sub_account_api_keys</a>(...) -> CorporateSubAccountApiKeyList</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns every API v3 key of the sub-account. Deleted keys are not returned. Only the master account can call this endpoint, and the sub-account must belong to it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from brevo import Brevo
+from brevo.environment import BrevoEnvironment
+
+client = Brevo(
+    api_key="<value>",
+    environment=BrevoEnvironment.DEFAULT,
+)
+
+client.master_account.list_sub_account_api_keys(
+    sub_account_id=1000000,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sub_account_id:** `int` — Id of the sub-account organization. It must belong to the calling master account and be neither locked nor archived.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.master_account.<a href="src/brevo/master_account/client.py">create_sub_account_api_key</a>(...) -> CorporateSubAccountApiKey</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an API v3 key on the sub-account. The response is the only one that contains the full key value: store it, it cannot be retrieved later. The creator of the key (`email`) is the owner account of the sub-account. Key names are unique on a sub-account. This endpoint supersedes `POST /corporate/subAccount/key`, which stays available.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from brevo import Brevo
+from brevo.environment import BrevoEnvironment
+
+client = Brevo(
+    api_key="<value>",
+    environment=BrevoEnvironment.DEFAULT,
+)
+
+client.master_account.create_sub_account_api_key(
+    sub_account_id=1000000,
+    name="Production key",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sub_account_id:** `int` — Id of the sub-account organization. It must belong to the calling master account and be neither locked nor archived.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `str` — Name of the API key, unique on the sub-account
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expiry_at:** `typing.Optional[datetime.datetime]` — Optional expiry timestamp. Omit it, or send null, for a key that never expires.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**access_mode:** `typing.Optional[CreateSubAccountApiKeyRequestAccessMode]` — Access mode of the key. Required for `privileges` to be applied.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**privileges:** `typing.Optional[typing.List[CreateSubAccountApiKeyRequestPrivilegesItem]]` — Privileges to grant when `access_mode` is `restricted`, where the list must not be empty. Ignored when `access_mode` is `full`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.master_account.<a href="src/brevo/master_account/client.py">get_sub_account_api_key</a>(...) -> CorporateSubAccountApiKey</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a single API v3 key of the sub-account. Only the master account can call this endpoint, and the sub-account must belong to it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from brevo import Brevo
+from brevo.environment import BrevoEnvironment
+
+client = Brevo(
+    api_key="<value>",
+    environment=BrevoEnvironment.DEFAULT,
+)
+
+client.master_account.get_sub_account_api_key(
+    sub_account_id=1000000,
+    key_id="aB3xY9",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sub_account_id:** `int` — Id of the sub-account organization. It must belong to the calling master account and be neither locked nor archived.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**key_id:** `str` — Identifier of the API key, always exactly 6 alphanumeric characters (the last 6 characters of the key)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.master_account.<a href="src/brevo/master_account/client.py">update_sub_account_api_key</a>(...) -> CorporateSubAccountApiKey</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the details and/or the status of an API v3 key of the sub-account, and returns the full key. Every field is optional but at least one is required; omitted or null fields are left unchanged, and an expiry cannot be cleared. To delete a key, use the delete endpoint. A change the key service rejects (a status equal to the current one, a key that is already deleted or read-only) is returned as a 400 with the reason in `message`. When both a status and details are sent, the status is saved first and the details second. The two steps are not atomic: if the details change fails, the new status stays saved.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from brevo import Brevo
+from brevo.environment import BrevoEnvironment
+
+client = Brevo(
+    api_key="<value>",
+    environment=BrevoEnvironment.DEFAULT,
+)
+
+client.master_account.update_sub_account_api_key(
+    sub_account_id=1000000,
+    key_id="aB3xY9",
+    name="Renamed key",
+    status="inactive",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sub_account_id:** `int` — Id of the sub-account organization. It must belong to the calling master account and be neither locked nor archived.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**key_id:** `str` — Identifier of the API key, always exactly 6 alphanumeric characters (the last 6 characters of the key)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — New name of the key, unique on the sub-account
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expiry_at:** `typing.Optional[datetime.datetime]` — New expiry timestamp, between 7 and 365 days from now
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**access_mode:** `typing.Optional[UpdateSubAccountApiKeyRequestAccessMode]` — Access mode of the key. Required for `privileges` to be applied.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**privileges:** `typing.Optional[typing.List[UpdateSubAccountApiKeyRequestPrivilegesItem]]` — Privileges of the key, applied only when `access_mode` is sent
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `typing.Optional[UpdateSubAccountApiKeyRequestStatus]` — New status of the key. A `readonly` status is a suspension set by Brevo and cannot be set through this endpoint.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.master_account.<a href="src/brevo/master_account/client.py">delete_sub_account_api_key</a>(...) -> DeleteSubAccountApiKeyResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Permanently deletes an API v3 key of the sub-account. This cannot be undone. Deleting a key that does not exist, or that is already deleted, returns a 404.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from brevo import Brevo
+from brevo.environment import BrevoEnvironment
+
+client = Brevo(
+    api_key="<value>",
+    environment=BrevoEnvironment.DEFAULT,
+)
+
+client.master_account.delete_sub_account_api_key(
+    sub_account_id=1000000,
+    key_id="aB3xY9",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sub_account_id:** `int` — Id of the sub-account organization. It must belong to the calling master account and be neither locked nor archived.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**key_id:** `str` — Identifier of the API key, always exactly 6 alphanumeric characters (the last 6 characters of the key)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.master_account.<a href="src/brevo/master_account/client.py">update_sub_accounts_plan</a>(...)</code></summary>
 <dl>
 <dd>

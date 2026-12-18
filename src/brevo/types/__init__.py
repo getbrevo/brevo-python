@@ -84,6 +84,11 @@ if typing.TYPE_CHECKING:
     from .conversations_message_type import ConversationsMessageType
     from .conversion_source_metrics import ConversionSourceMetrics
     from .conversion_source_metrics_conversion_source import ConversionSourceMetricsConversionSource
+    from .corporate_sub_account_api_key import CorporateSubAccountApiKey
+    from .corporate_sub_account_api_key_access_mode import CorporateSubAccountApiKeyAccessMode
+    from .corporate_sub_account_api_key_list import CorporateSubAccountApiKeyList
+    from .corporate_sub_account_api_key_privileges_item import CorporateSubAccountApiKeyPrivilegesItem
+    from .corporate_sub_account_api_key_privileges_item_action import CorporateSubAccountApiKeyPrivilegesItemAction
     from .create_update_folder import CreateUpdateFolder
     from .deal import Deal
     from .error_model import ErrorModel
@@ -257,6 +262,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationsMessageType": ".conversations_message_type",
     "ConversionSourceMetrics": ".conversion_source_metrics",
     "ConversionSourceMetricsConversionSource": ".conversion_source_metrics_conversion_source",
+    "CorporateSubAccountApiKey": ".corporate_sub_account_api_key",
+    "CorporateSubAccountApiKeyAccessMode": ".corporate_sub_account_api_key_access_mode",
+    "CorporateSubAccountApiKeyList": ".corporate_sub_account_api_key_list",
+    "CorporateSubAccountApiKeyPrivilegesItem": ".corporate_sub_account_api_key_privileges_item",
+    "CorporateSubAccountApiKeyPrivilegesItemAction": ".corporate_sub_account_api_key_privileges_item_action",
     "CreateUpdateFolder": ".create_update_folder",
     "Deal": ".deal",
     "ErrorModel": ".error_model",
@@ -452,6 +462,11 @@ __all__ = [
     "ConversationsMessageType",
     "ConversionSourceMetrics",
     "ConversionSourceMetricsConversionSource",
+    "CorporateSubAccountApiKey",
+    "CorporateSubAccountApiKeyAccessMode",
+    "CorporateSubAccountApiKeyList",
+    "CorporateSubAccountApiKeyPrivilegesItem",
+    "CorporateSubAccountApiKeyPrivilegesItemAction",
     "CreateUpdateFolder",
     "Deal",
     "ErrorModel",
