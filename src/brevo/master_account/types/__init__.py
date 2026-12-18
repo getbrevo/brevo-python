@@ -6,6 +6,12 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .create_sub_account_api_key_request_access_mode import CreateSubAccountApiKeyRequestAccessMode
+    from .create_sub_account_api_key_request_privileges_item import CreateSubAccountApiKeyRequestPrivilegesItem
+    from .create_sub_account_api_key_request_privileges_item_action import (
+        CreateSubAccountApiKeyRequestPrivilegesItemAction,
+    )
+    from .delete_sub_account_api_key_response import DeleteSubAccountApiKeyResponse
     from .get_corporate_group_id_response import GetCorporateGroupIdResponse
     from .get_corporate_group_id_response_group import GetCorporateGroupIdResponseGroup
     from .get_corporate_group_id_response_sub_accounts_item import GetCorporateGroupIdResponseSubAccountsItem
@@ -105,7 +111,17 @@ if typing.TYPE_CHECKING:
         PutCorporateUserInvitationActionEmailRequestAction,
     )
     from .put_corporate_user_invitation_action_email_response import PutCorporateUserInvitationActionEmailResponse
+    from .update_sub_account_api_key_request_access_mode import UpdateSubAccountApiKeyRequestAccessMode
+    from .update_sub_account_api_key_request_privileges_item import UpdateSubAccountApiKeyRequestPrivilegesItem
+    from .update_sub_account_api_key_request_privileges_item_action import (
+        UpdateSubAccountApiKeyRequestPrivilegesItemAction,
+    )
+    from .update_sub_account_api_key_request_status import UpdateSubAccountApiKeyRequestStatus
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateSubAccountApiKeyRequestAccessMode": ".create_sub_account_api_key_request_access_mode",
+    "CreateSubAccountApiKeyRequestPrivilegesItem": ".create_sub_account_api_key_request_privileges_item",
+    "CreateSubAccountApiKeyRequestPrivilegesItemAction": ".create_sub_account_api_key_request_privileges_item_action",
+    "DeleteSubAccountApiKeyResponse": ".delete_sub_account_api_key_response",
     "GetCorporateGroupIdResponse": ".get_corporate_group_id_response",
     "GetCorporateGroupIdResponseGroup": ".get_corporate_group_id_response_group",
     "GetCorporateGroupIdResponseSubAccountsItem": ".get_corporate_group_id_response_sub_accounts_item",
@@ -161,6 +177,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PutCorporateUserEmailPermissionsRequestPrivilegesItemPermissionsItem": ".put_corporate_user_email_permissions_request_privileges_item_permissions_item",
     "PutCorporateUserInvitationActionEmailRequestAction": ".put_corporate_user_invitation_action_email_request_action",
     "PutCorporateUserInvitationActionEmailResponse": ".put_corporate_user_invitation_action_email_response",
+    "UpdateSubAccountApiKeyRequestAccessMode": ".update_sub_account_api_key_request_access_mode",
+    "UpdateSubAccountApiKeyRequestPrivilegesItem": ".update_sub_account_api_key_request_privileges_item",
+    "UpdateSubAccountApiKeyRequestPrivilegesItemAction": ".update_sub_account_api_key_request_privileges_item_action",
+    "UpdateSubAccountApiKeyRequestStatus": ".update_sub_account_api_key_request_status",
 }
 
 
@@ -186,6 +206,10 @@ def __dir__():
 
 
 __all__ = [
+    "CreateSubAccountApiKeyRequestAccessMode",
+    "CreateSubAccountApiKeyRequestPrivilegesItem",
+    "CreateSubAccountApiKeyRequestPrivilegesItemAction",
+    "DeleteSubAccountApiKeyResponse",
     "GetCorporateGroupIdResponse",
     "GetCorporateGroupIdResponseGroup",
     "GetCorporateGroupIdResponseSubAccountsItem",
@@ -241,4 +265,8 @@ __all__ = [
     "PutCorporateUserEmailPermissionsRequestPrivilegesItemPermissionsItem",
     "PutCorporateUserInvitationActionEmailRequestAction",
     "PutCorporateUserInvitationActionEmailResponse",
+    "UpdateSubAccountApiKeyRequestAccessMode",
+    "UpdateSubAccountApiKeyRequestPrivilegesItem",
+    "UpdateSubAccountApiKeyRequestPrivilegesItemAction",
+    "UpdateSubAccountApiKeyRequestStatus",
 ]
