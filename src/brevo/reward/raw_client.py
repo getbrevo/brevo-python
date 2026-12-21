@@ -122,9 +122,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -245,9 +245,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -372,9 +372,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -530,9 +530,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -717,9 +717,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -851,9 +851,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1055,9 +1055,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1178,9 +1178,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1327,9 +1327,9 @@ class RawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1433,9 +1433,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1556,9 +1556,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1683,9 +1683,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1841,9 +1841,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2028,9 +2028,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2162,9 +2162,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2366,9 +2366,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2489,9 +2489,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2638,9 +2638,9 @@ class AsyncRawRewardClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

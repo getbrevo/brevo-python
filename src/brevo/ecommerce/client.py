@@ -1114,6 +1114,37 @@ class EcommerceClient:
         _response = self._raw_client.get_product_info(id, request_options=request_options)
         return _response.data
 
+    def delete_product_alerts(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Remove every contact waiting for an alert on a product, for example when the product is discontinued and will never be back in stock. The contacts are not notified. Returns a `404` error if the product ID does not exist. The alerts are removed in batches, so a `500` error can be returned after part of them is already deleted. The call is idempotent: retry it until it returns `204`.
+
+        Parameters
+        ----------
+        id : str
+            Product ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.ecommerce.delete_product_alerts(
+            id="id",
+        )
+        """
+        _response = self._raw_client.delete_product_alerts(id, request_options=request_options)
+        return _response.data
+
     def create_product_alert(
         self,
         id: str,
@@ -1152,6 +1183,59 @@ class EcommerceClient:
         """
         _response = self._raw_client.create_product_alert(
             id, contact_identifiers=contact_identifiers, request_options=request_options
+        )
+        return _response.data
+
+    def delete_product_alert(
+        self,
+        id: str,
+        *,
+        ext_id: typing.Optional[str] = None,
+        email: typing.Optional[str] = None,
+        sms: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Remove a contact from the alert of a specific product, for example when a shopper no longer wants a `back_in_stock` notification. At least one contact identifier (`ext_id`, `email`, or `sms`) must be provided as a query parameter. When multiple are given and they match different contacts, the alert of the first contact that has one is deleted, trying `email`, then `sms`, then `ext_id`. Returns a `404` error if no contact matches or if none of the matching contacts has an alert on the product.
+
+        Parameters
+        ----------
+        id : str
+            Product ID
+
+        ext_id : typing.Optional[str]
+            Contact ID in your system
+
+        email : typing.Optional[str]
+            Email address of the contact
+
+        sms : typing.Optional[str]
+            Sms of the contact
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from brevo import Brevo
+
+        client = Brevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+        client.ecommerce.delete_product_alert(
+            id="id",
+            ext_id="ExternalId",
+            email="elly@example.com",
+            sms="+91xxxxxxxxxx",
+        )
+        """
+        _response = self._raw_client.delete_product_alert(
+            id, ext_id=ext_id, email=email, sms=sms, request_options=request_options
         )
         return _response.data
 
@@ -2669,6 +2753,45 @@ class AsyncEcommerceClient:
         _response = await self._raw_client.get_product_info(id, request_options=request_options)
         return _response.data
 
+    async def delete_product_alerts(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> None:
+        """
+        Remove every contact waiting for an alert on a product, for example when the product is discontinued and will never be back in stock. The contacts are not notified. Returns a `404` error if the product ID does not exist. The alerts are removed in batches, so a `500` error can be returned after part of them is already deleted. The call is idempotent: retry it until it returns `204`.
+
+        Parameters
+        ----------
+        id : str
+            Product ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.ecommerce.delete_product_alerts(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_product_alerts(id, request_options=request_options)
+        return _response.data
+
     async def create_product_alert(
         self,
         id: str,
@@ -2715,6 +2838,67 @@ class AsyncEcommerceClient:
         """
         _response = await self._raw_client.create_product_alert(
             id, contact_identifiers=contact_identifiers, request_options=request_options
+        )
+        return _response.data
+
+    async def delete_product_alert(
+        self,
+        id: str,
+        *,
+        ext_id: typing.Optional[str] = None,
+        email: typing.Optional[str] = None,
+        sms: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Remove a contact from the alert of a specific product, for example when a shopper no longer wants a `back_in_stock` notification. At least one contact identifier (`ext_id`, `email`, or `sms`) must be provided as a query parameter. When multiple are given and they match different contacts, the alert of the first contact that has one is deleted, trying `email`, then `sms`, then `ext_id`. Returns a `404` error if no contact matches or if none of the matching contacts has an alert on the product.
+
+        Parameters
+        ----------
+        id : str
+            Product ID
+
+        ext_id : typing.Optional[str]
+            Contact ID in your system
+
+        email : typing.Optional[str]
+            Email address of the contact
+
+        sms : typing.Optional[str]
+            Sms of the contact
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from brevo import AsyncBrevo
+
+        client = AsyncBrevo(
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+        )
+
+
+        async def main() -> None:
+            await client.ecommerce.delete_product_alert(
+                id="id",
+                ext_id="ExternalId",
+                email="elly@example.com",
+                sms="+91xxxxxxxxxx",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_product_alert(
+            id, ext_id=ext_id, email=email, sms=sms, request_options=request_options
         )
         return _response.data
 

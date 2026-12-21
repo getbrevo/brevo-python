@@ -20,7 +20,6 @@ from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.balance_definition import BalanceDefinition
 from ..types.balance_limit import BalanceLimit
-from ..types.error_model import ErrorModel
 from ..types.transaction import Transaction
 from .types.begin_transaction_request_transaction_type import BeginTransactionRequestTransactionType
 from .types.create_balance_limit_request_constraint_type import CreateBalanceLimitRequestConstraintType
@@ -221,9 +220,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -340,9 +339,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -541,9 +540,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -653,9 +652,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -854,9 +853,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -958,9 +957,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1088,9 +1087,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1215,9 +1214,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1360,9 +1359,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1456,9 +1455,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1589,9 +1588,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1720,9 +1719,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1832,9 +1831,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1943,9 +1942,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2091,9 +2090,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2248,9 +2247,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2349,9 +2348,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2450,9 +2449,9 @@ class RawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2593,9 +2592,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2712,9 +2711,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2913,9 +2912,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3025,9 +3024,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3226,9 +3225,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3330,9 +3329,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3460,9 +3459,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3587,9 +3586,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3732,9 +3731,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3828,9 +3827,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -3961,9 +3960,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4092,9 +4091,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4204,9 +4203,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4315,9 +4314,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4463,9 +4462,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4620,9 +4619,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4721,9 +4720,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4822,9 +4821,9 @@ class AsyncRawBalanceClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

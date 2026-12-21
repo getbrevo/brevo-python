@@ -15,7 +15,6 @@ from ..errors.content_too_large_error import ContentTooLargeError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
-from ..types.error_model import ErrorModel
 from .types.convert_html_request_format import ConvertHtmlRequestFormat
 from .types.convert_html_response import ConvertHtmlResponse
 from .types.create_template_request_locale import CreateTemplateRequestLocale
@@ -112,9 +111,9 @@ class RawEmailEditorClient:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -123,9 +122,9 @@ class RawEmailEditorClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -243,9 +242,9 @@ class RawEmailEditorClient:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -254,9 +253,9 @@ class RawEmailEditorClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -395,9 +394,9 @@ class RawEmailEditorClient:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -406,9 +405,9 @@ class RawEmailEditorClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -506,9 +505,9 @@ class AsyncRawEmailEditorClient:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -517,9 +516,9 @@ class AsyncRawEmailEditorClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -637,9 +636,9 @@ class AsyncRawEmailEditorClient:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -648,9 +647,9 @@ class AsyncRawEmailEditorClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -789,9 +788,9 @@ class AsyncRawEmailEditorClient:
                 raise ContentTooLargeError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -800,9 +799,9 @@ class AsyncRawEmailEditorClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

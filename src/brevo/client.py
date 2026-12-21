@@ -38,6 +38,7 @@ if typing.TYPE_CHECKING:
     from .process.client import AsyncProcessClient, ProcessClient
     from .program.client import AsyncProgramClient, ProgramClient
     from .reward.client import AsyncRewardClient, RewardClient
+    from .segments.client import AsyncSegmentsClient, SegmentsClient
     from .senders.client import AsyncSendersClient, SendersClient
     from .sms_campaigns.client import AsyncSmsCampaignsClient, SmsCampaignsClient
     from .sms_templates.client import AsyncSmsTemplatesClient, SmsTemplatesClient
@@ -267,6 +268,7 @@ class Brevo:
         self._tier: typing.Optional[TierClient] = None
         self._wallet: typing.Optional[WalletClient] = None
         self._automation: typing.Optional[AutomationClient] = None
+        self._segments: typing.Optional[SegmentsClient] = None
         self._email_campaigns: typing.Optional[EmailCampaignsClient] = None
         self._sms_campaigns: typing.Optional[SmsCampaignsClient] = None
         self._whats_app_campaigns: typing.Optional[WhatsAppCampaignsClient] = None
@@ -466,6 +468,14 @@ class Brevo:
 
             self._automation = AutomationClient(client_wrapper=self._client_wrapper)
         return self._automation
+
+    @property
+    def segments(self):
+        if self._segments is None:
+            from .segments.client import SegmentsClient  # noqa: E402
+
+            self._segments = SegmentsClient(client_wrapper=self._client_wrapper)
+        return self._segments
 
     @property
     def email_campaigns(self):
@@ -838,6 +848,7 @@ class AsyncBrevo:
         self._tier: typing.Optional[AsyncTierClient] = None
         self._wallet: typing.Optional[AsyncWalletClient] = None
         self._automation: typing.Optional[AsyncAutomationClient] = None
+        self._segments: typing.Optional[AsyncSegmentsClient] = None
         self._email_campaigns: typing.Optional[AsyncEmailCampaignsClient] = None
         self._sms_campaigns: typing.Optional[AsyncSmsCampaignsClient] = None
         self._whats_app_campaigns: typing.Optional[AsyncWhatsAppCampaignsClient] = None
@@ -1037,6 +1048,14 @@ class AsyncBrevo:
 
             self._automation = AsyncAutomationClient(client_wrapper=self._client_wrapper)
         return self._automation
+
+    @property
+    def segments(self):
+        if self._segments is None:
+            from .segments.client import AsyncSegmentsClient  # noqa: E402
+
+            self._segments = AsyncSegmentsClient(client_wrapper=self._client_wrapper)
+        return self._segments
 
     @property
     def email_campaigns(self):

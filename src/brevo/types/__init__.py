@@ -9,6 +9,21 @@ if typing.TYPE_CHECKING:
     from .ab_test_version_clicks import AbTestVersionClicks
     from .ab_test_version_clicks_item import AbTestVersionClicksItem
     from .ab_test_version_stats import AbTestVersionStats
+    from .activity_timeframe import (
+        ActivityTimeframe,
+        ActivityTimeframe_After,
+        ActivityTimeframe_AllTime,
+        ActivityTimeframe_Before,
+        ActivityTimeframe_Between,
+        ActivityTimeframe_BetweenDaysAgo,
+        ActivityTimeframe_InTheLast,
+        ActivityTimeframe_MoreThanAgo,
+        ActivityTimeframe_OnDate,
+        ActivityTimeframe_Today,
+        ActivityTimeframe_Yesterday,
+    )
+    from .after_timeframe import AfterTimeframe
+    from .all_time_timeframe import AllTimeTimeframe
     from .automation_channel_metrics import AutomationChannelMetrics
     from .automation_workflow_definition import AutomationWorkflowDefinition
     from .automation_workflow_definition_status import AutomationWorkflowDefinitionStatus
@@ -59,17 +74,53 @@ if typing.TYPE_CHECKING:
     from .batch_accepted_response import BatchAcceptedResponse
     from .batch_events_response import BatchEventsResponse
     from .batch_events_response_errors_item import BatchEventsResponseErrorsItem
+    from .before_timeframe import BeforeTimeframe
+    from .between_days_ago_timeframe import BetweenDaysAgoTimeframe
+    from .between_timeframe import BetweenTimeframe
+    from .boolean_equals_filter import BooleanEqualsFilter
+    from .boolean_filter import BooleanFilter
+    from .boolean_presence_filter import BooleanPresenceFilter
+    from .campaign_id_filter import CampaignIdFilter
+    from .campaign_type import CampaignType
     from .cart import Cart
+    from .category_choice_filter import CategoryChoiceFilter
+    from .category_filter import CategoryFilter
+    from .category_presence_filter import CategoryPresenceFilter
+    from .channel import Channel
+    from .choice_operator import ChoiceOperator
     from .company import Company
+    from .condition import (
+        Condition,
+        Condition_ConsentGroupMembership,
+        Condition_ContactAttribute,
+        Condition_ContactProperty,
+        Condition_EmailActivity,
+        Condition_Event,
+        Condition_ListMembership,
+        Condition_SmsActivity,
+        Condition_SubscriptionStatus,
+        Condition_WhatsappActivity,
+    )
+    from .condition_consent_group_membership import ConditionConsentGroupMembership
+    from .condition_contact_property import ConditionContactProperty
+    from .condition_list_membership import ConditionListMembership
     from .configuration import Configuration
     from .conflict_error_body import ConflictErrorBody
     from .consent_group import ConsentGroup
     from .consent_group_item import ConsentGroupItem
     from .consent_group_item_status import ConsentGroupItemStatus
+    from .consent_group_membership_any_condition import ConsentGroupMembershipAnyCondition
+    from .consent_group_membership_condition import ConsentGroupMembershipCondition
+    from .consent_group_membership_none_condition import ConsentGroupMembershipNoneCondition
     from .consent_group_signup_mode import ConsentGroupSignupMode
     from .consent_groups_list_response import ConsentGroupsListResponse
+    from .contact_attribute_condition import ContactAttributeCondition
+    from .contact_date_condition import ContactDateCondition
+    from .contact_date_property import ContactDateProperty
+    from .contact_email_condition import ContactEmailCondition
     from .contact_error_model import ContactErrorModel
     from .contact_error_model_code import ContactErrorModelCode
+    from .contact_property_condition import ContactPropertyCondition
     from .conversations_message import ConversationsMessage
     from .conversations_message_attachments_item import ConversationsMessageAttachmentsItem
     from .conversations_message_attachments_item_image_info import ConversationsMessageAttachmentsItemImageInfo
@@ -89,10 +140,58 @@ if typing.TYPE_CHECKING:
     from .corporate_sub_account_api_key_list import CorporateSubAccountApiKeyList
     from .corporate_sub_account_api_key_privileges_item import CorporateSubAccountApiKeyPrivilegesItem
     from .corporate_sub_account_api_key_privileges_item_action import CorporateSubAccountApiKeyPrivilegesItemAction
+    from .count_status import CountStatus
     from .create_update_folder import CreateUpdateFolder
+    from .date_filter import DateFilter
+    from .date_in_timeframe_filter import DateInTimeframeFilter
+    from .date_presence_filter import DatePresenceFilter
+    from .date_timeframe import (
+        DateTimeframe,
+        DateTimeframe_After,
+        DateTimeframe_Before,
+        DateTimeframe_Between,
+        DateTimeframe_BetweenDaysAgo,
+        DateTimeframe_InTheLast,
+        DateTimeframe_InTheNext,
+        DateTimeframe_MoreThanAgo,
+        DateTimeframe_OnDate,
+        DateTimeframe_Today,
+        DateTimeframe_Yesterday,
+    )
     from .deal import Deal
+    from .email_activity import EmailActivity
+    from .email_activity_condition import EmailActivityCondition
+    from .error_detail import ErrorDetail
     from .error_model import ErrorModel
+    from .error_response import ErrorResponse
+    from .event_condition import EventCondition
+    from .event_property_filter import (
+        EventPropertyFilter,
+        EventPropertyFilter_Boolean,
+        EventPropertyFilter_Date,
+        EventPropertyFilter_Number,
+        EventPropertyFilter_Text,
+    )
+    from .event_property_filter_boolean import EventPropertyFilterBoolean
+    from .event_property_filter_date import EventPropertyFilterDate
+    from .event_property_filter_number import EventPropertyFilterNumber
+    from .event_property_filter_text import EventPropertyFilterText
     from .file_data import FileData
+    from .filter import (
+        Filter,
+        Filter_Boolean,
+        Filter_Category,
+        Filter_Date,
+        Filter_MultipleCategory,
+        Filter_Number,
+        Filter_Text,
+    )
+    from .filter_boolean import FilterBoolean
+    from .filter_category import FilterCategory
+    from .filter_date import FilterDate
+    from .filter_multiple_category import FilterMultipleCategory
+    from .filter_number import FilterNumber
+    from .filter_text import FilterText
     from .forbidden_error_body import ForbiddenErrorBody
     from .forbidden_error_body_code import ForbiddenErrorBodyCode
     from .get_campaign_recipients import GetCampaignRecipients
@@ -126,20 +225,41 @@ if typing.TYPE_CHECKING:
     from .get_sso_token import GetSsoToken
     from .get_webhook import GetWebhook
     from .get_webhook_type import GetWebhookType
+    from .id_filter_operator import IdFilterOperator
+    from .in_the_last_timeframe import InTheLastTimeframe
+    from .in_the_next_timeframe import InTheNextTimeframe
     from .internal_server_error_body import InternalServerErrorBody
     from .internal_server_error_body_code import InternalServerErrorBodyCode
     from .inviteuser import Inviteuser
     from .inviteuser_privileges_item import InviteuserPrivilegesItem
     from .inviteuser_privileges_item_feature import InviteuserPrivilegesItemFeature
     from .inviteuser_privileges_item_permissions_item import InviteuserPrivilegesItemPermissionsItem
+    from .list_membership_any_condition import ListMembershipAnyCondition
+    from .list_membership_condition import ListMembershipCondition
+    from .list_membership_none_condition import ListMembershipNoneCondition
     from .loyalty_program import LoyaltyProgram
     from .loyalty_program_state import LoyaltyProgramState
+    from .match_all_group import MatchAllGroup
+    from .membership_operator import MembershipOperator
+    from .more_than_ago_timeframe import MoreThanAgoTimeframe
+    from .multiple_category_choice_filter import MultipleCategoryChoiceFilter
+    from .multiple_category_filter import MultipleCategoryFilter
+    from .multiple_category_presence_filter import MultipleCategoryPresenceFilter
+    from .no_membership_operator import NoMembershipOperator
     from .node_response import NodeResponse
     from .not_found_error_body import NotFoundErrorBody
     from .not_found_error_body_code import NotFoundErrorBodyCode
     from .note import Note
     from .note_data import NoteData
     from .notification import Notification
+    from .number_between_filter import NumberBetweenFilter
+    from .number_compare_filter import NumberCompareFilter
+    from .number_compare_operator import NumberCompareOperator
+    from .number_filter import NumberFilter
+    from .number_presence_filter import NumberPresenceFilter
+    from .occurrence import Occurrence
+    from .occurrence_operator import OccurrenceOperator
+    from .on_date_timeframe import OnDateTimeframe
     from .order import Order
     from .order_billing import OrderBilling
     from .order_identifiers import OrderIdentifiers
@@ -154,8 +274,20 @@ if typing.TYPE_CHECKING:
     from .post_contact_info_contacts_failure import PostContactInfoContactsFailure
     from .post_contact_info_contacts_success import PostContactInfoContactsSuccess
     from .post_send_failed import PostSendFailed
+    from .presence_operator import PresenceOperator
+    from .property_filter import PropertyFilter
+    from .quantity import Quantity
     from .redeem import Redeem
     from .rule_condition_response import RuleConditionResponse
+    from .segment import Segment
+    from .segment_created import SegmentCreated
+    from .segment_definition import SegmentDefinition
+    from .segment_detail import SegmentDetail
+    from .segment_folder import SegmentFolder
+    from .segment_folder_id import SegmentFolderId
+    from .segment_folder_list import SegmentFolderList
+    from .segment_list import SegmentList
+    from .segment_name import SegmentName
     from .send_report import SendReport
     from .send_report_email import SendReportEmail
     from .send_report_language import SendReportLanguage
@@ -163,10 +295,20 @@ if typing.TYPE_CHECKING:
     from .send_transac_sms import SendTransacSms
     from .send_transac_sms_tag import SendTransacSmsTag
     from .send_transac_sms_type import SendTransacSmsType
+    from .sms_activity import SmsActivity
+    from .sms_activity_condition import SmsActivityCondition
+    from .sort_order import SortOrder
+    from .subscription_status import SubscriptionStatus
+    from .subscription_status_condition import SubscriptionStatusCondition
+    from .tag_filter import TagFilter
     from .task import Task
     from .task_reminder import TaskReminder
     from .task_reminder_types_item import TaskReminderTypesItem
     from .task_reminder_unit import TaskReminderUnit
+    from .text_filter import TextFilter
+    from .text_presence_filter import TextPresenceFilter
+    from .text_value_filter import TextValueFilter
+    from .text_value_operator import TextValueOperator
     from .tier import Tier
     from .tier_access_conditions_item import TierAccessConditionsItem
     from .tier_group import TierGroup
@@ -179,6 +321,8 @@ if typing.TYPE_CHECKING:
     from .tier_group_upgrade_schedule_duration_unit import TierGroupUpgradeScheduleDurationUnit
     from .tier_group_upgrade_strategy import TierGroupUpgradeStrategy
     from .tier_tier_rewards_item import TierTierRewardsItem
+    from .time_unit import TimeUnit
+    from .today_timeframe import TodayTimeframe
     from .transaction import Transaction
     from .transaction_status import TransactionStatus
     from .transaction_transaction_type import TransactionTransactionType
@@ -190,13 +334,29 @@ if typing.TYPE_CHECKING:
     from .variables_items import VariablesItems
     from .wallet_pass_install_url import WalletPassInstallUrl
     from .wallet_pass_redeem_response import WalletPassRedeemResponse
+    from .whatsapp_activity import WhatsappActivity
+    from .whatsapp_activity_condition import WhatsappActivityCondition
     from .whatsapp_camp_stats import WhatsappCampStats
     from .wishlist_contact_identifiers import WishlistContactIdentifiers
     from .wishlist_item import WishlistItem
+    from .yesterday_timeframe import YesterdayTimeframe
 _dynamic_imports: typing.Dict[str, str] = {
     "AbTestVersionClicks": ".ab_test_version_clicks",
     "AbTestVersionClicksItem": ".ab_test_version_clicks_item",
     "AbTestVersionStats": ".ab_test_version_stats",
+    "ActivityTimeframe": ".activity_timeframe",
+    "ActivityTimeframe_After": ".activity_timeframe",
+    "ActivityTimeframe_AllTime": ".activity_timeframe",
+    "ActivityTimeframe_Before": ".activity_timeframe",
+    "ActivityTimeframe_Between": ".activity_timeframe",
+    "ActivityTimeframe_BetweenDaysAgo": ".activity_timeframe",
+    "ActivityTimeframe_InTheLast": ".activity_timeframe",
+    "ActivityTimeframe_MoreThanAgo": ".activity_timeframe",
+    "ActivityTimeframe_OnDate": ".activity_timeframe",
+    "ActivityTimeframe_Today": ".activity_timeframe",
+    "ActivityTimeframe_Yesterday": ".activity_timeframe",
+    "AfterTimeframe": ".after_timeframe",
+    "AllTimeTimeframe": ".all_time_timeframe",
     "AutomationChannelMetrics": ".automation_channel_metrics",
     "AutomationWorkflowDefinition": ".automation_workflow_definition",
     "AutomationWorkflowDefinitionStatus": ".automation_workflow_definition_status",
@@ -237,17 +397,51 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BatchAcceptedResponse": ".batch_accepted_response",
     "BatchEventsResponse": ".batch_events_response",
     "BatchEventsResponseErrorsItem": ".batch_events_response_errors_item",
+    "BeforeTimeframe": ".before_timeframe",
+    "BetweenDaysAgoTimeframe": ".between_days_ago_timeframe",
+    "BetweenTimeframe": ".between_timeframe",
+    "BooleanEqualsFilter": ".boolean_equals_filter",
+    "BooleanFilter": ".boolean_filter",
+    "BooleanPresenceFilter": ".boolean_presence_filter",
+    "CampaignIdFilter": ".campaign_id_filter",
+    "CampaignType": ".campaign_type",
     "Cart": ".cart",
+    "CategoryChoiceFilter": ".category_choice_filter",
+    "CategoryFilter": ".category_filter",
+    "CategoryPresenceFilter": ".category_presence_filter",
+    "Channel": ".channel",
+    "ChoiceOperator": ".choice_operator",
     "Company": ".company",
+    "Condition": ".condition",
+    "ConditionConsentGroupMembership": ".condition_consent_group_membership",
+    "ConditionContactProperty": ".condition_contact_property",
+    "ConditionListMembership": ".condition_list_membership",
+    "Condition_ConsentGroupMembership": ".condition",
+    "Condition_ContactAttribute": ".condition",
+    "Condition_ContactProperty": ".condition",
+    "Condition_EmailActivity": ".condition",
+    "Condition_Event": ".condition",
+    "Condition_ListMembership": ".condition",
+    "Condition_SmsActivity": ".condition",
+    "Condition_SubscriptionStatus": ".condition",
+    "Condition_WhatsappActivity": ".condition",
     "Configuration": ".configuration",
     "ConflictErrorBody": ".conflict_error_body",
     "ConsentGroup": ".consent_group",
     "ConsentGroupItem": ".consent_group_item",
     "ConsentGroupItemStatus": ".consent_group_item_status",
+    "ConsentGroupMembershipAnyCondition": ".consent_group_membership_any_condition",
+    "ConsentGroupMembershipCondition": ".consent_group_membership_condition",
+    "ConsentGroupMembershipNoneCondition": ".consent_group_membership_none_condition",
     "ConsentGroupSignupMode": ".consent_group_signup_mode",
     "ConsentGroupsListResponse": ".consent_groups_list_response",
+    "ContactAttributeCondition": ".contact_attribute_condition",
+    "ContactDateCondition": ".contact_date_condition",
+    "ContactDateProperty": ".contact_date_property",
+    "ContactEmailCondition": ".contact_email_condition",
     "ContactErrorModel": ".contact_error_model",
     "ContactErrorModelCode": ".contact_error_model_code",
+    "ContactPropertyCondition": ".contact_property_condition",
     "ConversationsMessage": ".conversations_message",
     "ConversationsMessageAttachmentsItem": ".conversations_message_attachments_item",
     "ConversationsMessageAttachmentsItemImageInfo": ".conversations_message_attachments_item_image_info",
@@ -267,10 +461,52 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CorporateSubAccountApiKeyList": ".corporate_sub_account_api_key_list",
     "CorporateSubAccountApiKeyPrivilegesItem": ".corporate_sub_account_api_key_privileges_item",
     "CorporateSubAccountApiKeyPrivilegesItemAction": ".corporate_sub_account_api_key_privileges_item_action",
+    "CountStatus": ".count_status",
     "CreateUpdateFolder": ".create_update_folder",
+    "DateFilter": ".date_filter",
+    "DateInTimeframeFilter": ".date_in_timeframe_filter",
+    "DatePresenceFilter": ".date_presence_filter",
+    "DateTimeframe": ".date_timeframe",
+    "DateTimeframe_After": ".date_timeframe",
+    "DateTimeframe_Before": ".date_timeframe",
+    "DateTimeframe_Between": ".date_timeframe",
+    "DateTimeframe_BetweenDaysAgo": ".date_timeframe",
+    "DateTimeframe_InTheLast": ".date_timeframe",
+    "DateTimeframe_InTheNext": ".date_timeframe",
+    "DateTimeframe_MoreThanAgo": ".date_timeframe",
+    "DateTimeframe_OnDate": ".date_timeframe",
+    "DateTimeframe_Today": ".date_timeframe",
+    "DateTimeframe_Yesterday": ".date_timeframe",
     "Deal": ".deal",
+    "EmailActivity": ".email_activity",
+    "EmailActivityCondition": ".email_activity_condition",
+    "ErrorDetail": ".error_detail",
     "ErrorModel": ".error_model",
+    "ErrorResponse": ".error_response",
+    "EventCondition": ".event_condition",
+    "EventPropertyFilter": ".event_property_filter",
+    "EventPropertyFilterBoolean": ".event_property_filter_boolean",
+    "EventPropertyFilterDate": ".event_property_filter_date",
+    "EventPropertyFilterNumber": ".event_property_filter_number",
+    "EventPropertyFilterText": ".event_property_filter_text",
+    "EventPropertyFilter_Boolean": ".event_property_filter",
+    "EventPropertyFilter_Date": ".event_property_filter",
+    "EventPropertyFilter_Number": ".event_property_filter",
+    "EventPropertyFilter_Text": ".event_property_filter",
     "FileData": ".file_data",
+    "Filter": ".filter",
+    "FilterBoolean": ".filter_boolean",
+    "FilterCategory": ".filter_category",
+    "FilterDate": ".filter_date",
+    "FilterMultipleCategory": ".filter_multiple_category",
+    "FilterNumber": ".filter_number",
+    "FilterText": ".filter_text",
+    "Filter_Boolean": ".filter",
+    "Filter_Category": ".filter",
+    "Filter_Date": ".filter",
+    "Filter_MultipleCategory": ".filter",
+    "Filter_Number": ".filter",
+    "Filter_Text": ".filter",
     "ForbiddenErrorBody": ".forbidden_error_body",
     "ForbiddenErrorBodyCode": ".forbidden_error_body_code",
     "GetCampaignRecipients": ".get_campaign_recipients",
@@ -302,20 +538,41 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetSsoToken": ".get_sso_token",
     "GetWebhook": ".get_webhook",
     "GetWebhookType": ".get_webhook_type",
+    "IdFilterOperator": ".id_filter_operator",
+    "InTheLastTimeframe": ".in_the_last_timeframe",
+    "InTheNextTimeframe": ".in_the_next_timeframe",
     "InternalServerErrorBody": ".internal_server_error_body",
     "InternalServerErrorBodyCode": ".internal_server_error_body_code",
     "Inviteuser": ".inviteuser",
     "InviteuserPrivilegesItem": ".inviteuser_privileges_item",
     "InviteuserPrivilegesItemFeature": ".inviteuser_privileges_item_feature",
     "InviteuserPrivilegesItemPermissionsItem": ".inviteuser_privileges_item_permissions_item",
+    "ListMembershipAnyCondition": ".list_membership_any_condition",
+    "ListMembershipCondition": ".list_membership_condition",
+    "ListMembershipNoneCondition": ".list_membership_none_condition",
     "LoyaltyProgram": ".loyalty_program",
     "LoyaltyProgramState": ".loyalty_program_state",
+    "MatchAllGroup": ".match_all_group",
+    "MembershipOperator": ".membership_operator",
+    "MoreThanAgoTimeframe": ".more_than_ago_timeframe",
+    "MultipleCategoryChoiceFilter": ".multiple_category_choice_filter",
+    "MultipleCategoryFilter": ".multiple_category_filter",
+    "MultipleCategoryPresenceFilter": ".multiple_category_presence_filter",
+    "NoMembershipOperator": ".no_membership_operator",
     "NodeResponse": ".node_response",
     "NotFoundErrorBody": ".not_found_error_body",
     "NotFoundErrorBodyCode": ".not_found_error_body_code",
     "Note": ".note",
     "NoteData": ".note_data",
     "Notification": ".notification",
+    "NumberBetweenFilter": ".number_between_filter",
+    "NumberCompareFilter": ".number_compare_filter",
+    "NumberCompareOperator": ".number_compare_operator",
+    "NumberFilter": ".number_filter",
+    "NumberPresenceFilter": ".number_presence_filter",
+    "Occurrence": ".occurrence",
+    "OccurrenceOperator": ".occurrence_operator",
+    "OnDateTimeframe": ".on_date_timeframe",
     "Order": ".order",
     "OrderBilling": ".order_billing",
     "OrderIdentifiers": ".order_identifiers",
@@ -330,8 +587,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostContactInfoContactsFailure": ".post_contact_info_contacts_failure",
     "PostContactInfoContactsSuccess": ".post_contact_info_contacts_success",
     "PostSendFailed": ".post_send_failed",
+    "PresenceOperator": ".presence_operator",
+    "PropertyFilter": ".property_filter",
+    "Quantity": ".quantity",
     "Redeem": ".redeem",
     "RuleConditionResponse": ".rule_condition_response",
+    "Segment": ".segment",
+    "SegmentCreated": ".segment_created",
+    "SegmentDefinition": ".segment_definition",
+    "SegmentDetail": ".segment_detail",
+    "SegmentFolder": ".segment_folder",
+    "SegmentFolderId": ".segment_folder_id",
+    "SegmentFolderList": ".segment_folder_list",
+    "SegmentList": ".segment_list",
+    "SegmentName": ".segment_name",
     "SendReport": ".send_report",
     "SendReportEmail": ".send_report_email",
     "SendReportLanguage": ".send_report_language",
@@ -339,10 +608,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SendTransacSms": ".send_transac_sms",
     "SendTransacSmsTag": ".send_transac_sms_tag",
     "SendTransacSmsType": ".send_transac_sms_type",
+    "SmsActivity": ".sms_activity",
+    "SmsActivityCondition": ".sms_activity_condition",
+    "SortOrder": ".sort_order",
+    "SubscriptionStatus": ".subscription_status",
+    "SubscriptionStatusCondition": ".subscription_status_condition",
+    "TagFilter": ".tag_filter",
     "Task": ".task",
     "TaskReminder": ".task_reminder",
     "TaskReminderTypesItem": ".task_reminder_types_item",
     "TaskReminderUnit": ".task_reminder_unit",
+    "TextFilter": ".text_filter",
+    "TextPresenceFilter": ".text_presence_filter",
+    "TextValueFilter": ".text_value_filter",
+    "TextValueOperator": ".text_value_operator",
     "Tier": ".tier",
     "TierAccessConditionsItem": ".tier_access_conditions_item",
     "TierGroup": ".tier_group",
@@ -355,6 +634,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TierGroupUpgradeScheduleDurationUnit": ".tier_group_upgrade_schedule_duration_unit",
     "TierGroupUpgradeStrategy": ".tier_group_upgrade_strategy",
     "TierTierRewardsItem": ".tier_tier_rewards_item",
+    "TimeUnit": ".time_unit",
+    "TodayTimeframe": ".today_timeframe",
     "Transaction": ".transaction",
     "TransactionStatus": ".transaction_status",
     "TransactionTransactionType": ".transaction_transaction_type",
@@ -366,9 +647,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "VariablesItems": ".variables_items",
     "WalletPassInstallUrl": ".wallet_pass_install_url",
     "WalletPassRedeemResponse": ".wallet_pass_redeem_response",
+    "WhatsappActivity": ".whatsapp_activity",
+    "WhatsappActivityCondition": ".whatsapp_activity_condition",
     "WhatsappCampStats": ".whatsapp_camp_stats",
     "WishlistContactIdentifiers": ".wishlist_contact_identifiers",
     "WishlistItem": ".wishlist_item",
+    "YesterdayTimeframe": ".yesterday_timeframe",
 }
 
 
@@ -397,6 +681,19 @@ __all__ = [
     "AbTestVersionClicks",
     "AbTestVersionClicksItem",
     "AbTestVersionStats",
+    "ActivityTimeframe",
+    "ActivityTimeframe_After",
+    "ActivityTimeframe_AllTime",
+    "ActivityTimeframe_Before",
+    "ActivityTimeframe_Between",
+    "ActivityTimeframe_BetweenDaysAgo",
+    "ActivityTimeframe_InTheLast",
+    "ActivityTimeframe_MoreThanAgo",
+    "ActivityTimeframe_OnDate",
+    "ActivityTimeframe_Today",
+    "ActivityTimeframe_Yesterday",
+    "AfterTimeframe",
+    "AllTimeTimeframe",
     "AutomationChannelMetrics",
     "AutomationWorkflowDefinition",
     "AutomationWorkflowDefinitionStatus",
@@ -437,17 +734,51 @@ __all__ = [
     "BatchAcceptedResponse",
     "BatchEventsResponse",
     "BatchEventsResponseErrorsItem",
+    "BeforeTimeframe",
+    "BetweenDaysAgoTimeframe",
+    "BetweenTimeframe",
+    "BooleanEqualsFilter",
+    "BooleanFilter",
+    "BooleanPresenceFilter",
+    "CampaignIdFilter",
+    "CampaignType",
     "Cart",
+    "CategoryChoiceFilter",
+    "CategoryFilter",
+    "CategoryPresenceFilter",
+    "Channel",
+    "ChoiceOperator",
     "Company",
+    "Condition",
+    "ConditionConsentGroupMembership",
+    "ConditionContactProperty",
+    "ConditionListMembership",
+    "Condition_ConsentGroupMembership",
+    "Condition_ContactAttribute",
+    "Condition_ContactProperty",
+    "Condition_EmailActivity",
+    "Condition_Event",
+    "Condition_ListMembership",
+    "Condition_SmsActivity",
+    "Condition_SubscriptionStatus",
+    "Condition_WhatsappActivity",
     "Configuration",
     "ConflictErrorBody",
     "ConsentGroup",
     "ConsentGroupItem",
     "ConsentGroupItemStatus",
+    "ConsentGroupMembershipAnyCondition",
+    "ConsentGroupMembershipCondition",
+    "ConsentGroupMembershipNoneCondition",
     "ConsentGroupSignupMode",
     "ConsentGroupsListResponse",
+    "ContactAttributeCondition",
+    "ContactDateCondition",
+    "ContactDateProperty",
+    "ContactEmailCondition",
     "ContactErrorModel",
     "ContactErrorModelCode",
+    "ContactPropertyCondition",
     "ConversationsMessage",
     "ConversationsMessageAttachmentsItem",
     "ConversationsMessageAttachmentsItemImageInfo",
@@ -467,10 +798,52 @@ __all__ = [
     "CorporateSubAccountApiKeyList",
     "CorporateSubAccountApiKeyPrivilegesItem",
     "CorporateSubAccountApiKeyPrivilegesItemAction",
+    "CountStatus",
     "CreateUpdateFolder",
+    "DateFilter",
+    "DateInTimeframeFilter",
+    "DatePresenceFilter",
+    "DateTimeframe",
+    "DateTimeframe_After",
+    "DateTimeframe_Before",
+    "DateTimeframe_Between",
+    "DateTimeframe_BetweenDaysAgo",
+    "DateTimeframe_InTheLast",
+    "DateTimeframe_InTheNext",
+    "DateTimeframe_MoreThanAgo",
+    "DateTimeframe_OnDate",
+    "DateTimeframe_Today",
+    "DateTimeframe_Yesterday",
     "Deal",
+    "EmailActivity",
+    "EmailActivityCondition",
+    "ErrorDetail",
     "ErrorModel",
+    "ErrorResponse",
+    "EventCondition",
+    "EventPropertyFilter",
+    "EventPropertyFilterBoolean",
+    "EventPropertyFilterDate",
+    "EventPropertyFilterNumber",
+    "EventPropertyFilterText",
+    "EventPropertyFilter_Boolean",
+    "EventPropertyFilter_Date",
+    "EventPropertyFilter_Number",
+    "EventPropertyFilter_Text",
     "FileData",
+    "Filter",
+    "FilterBoolean",
+    "FilterCategory",
+    "FilterDate",
+    "FilterMultipleCategory",
+    "FilterNumber",
+    "FilterText",
+    "Filter_Boolean",
+    "Filter_Category",
+    "Filter_Date",
+    "Filter_MultipleCategory",
+    "Filter_Number",
+    "Filter_Text",
     "ForbiddenErrorBody",
     "ForbiddenErrorBodyCode",
     "GetCampaignRecipients",
@@ -502,20 +875,41 @@ __all__ = [
     "GetSsoToken",
     "GetWebhook",
     "GetWebhookType",
+    "IdFilterOperator",
+    "InTheLastTimeframe",
+    "InTheNextTimeframe",
     "InternalServerErrorBody",
     "InternalServerErrorBodyCode",
     "Inviteuser",
     "InviteuserPrivilegesItem",
     "InviteuserPrivilegesItemFeature",
     "InviteuserPrivilegesItemPermissionsItem",
+    "ListMembershipAnyCondition",
+    "ListMembershipCondition",
+    "ListMembershipNoneCondition",
     "LoyaltyProgram",
     "LoyaltyProgramState",
+    "MatchAllGroup",
+    "MembershipOperator",
+    "MoreThanAgoTimeframe",
+    "MultipleCategoryChoiceFilter",
+    "MultipleCategoryFilter",
+    "MultipleCategoryPresenceFilter",
+    "NoMembershipOperator",
     "NodeResponse",
     "NotFoundErrorBody",
     "NotFoundErrorBodyCode",
     "Note",
     "NoteData",
     "Notification",
+    "NumberBetweenFilter",
+    "NumberCompareFilter",
+    "NumberCompareOperator",
+    "NumberFilter",
+    "NumberPresenceFilter",
+    "Occurrence",
+    "OccurrenceOperator",
+    "OnDateTimeframe",
     "Order",
     "OrderBilling",
     "OrderIdentifiers",
@@ -530,8 +924,20 @@ __all__ = [
     "PostContactInfoContactsFailure",
     "PostContactInfoContactsSuccess",
     "PostSendFailed",
+    "PresenceOperator",
+    "PropertyFilter",
+    "Quantity",
     "Redeem",
     "RuleConditionResponse",
+    "Segment",
+    "SegmentCreated",
+    "SegmentDefinition",
+    "SegmentDetail",
+    "SegmentFolder",
+    "SegmentFolderId",
+    "SegmentFolderList",
+    "SegmentList",
+    "SegmentName",
     "SendReport",
     "SendReportEmail",
     "SendReportLanguage",
@@ -539,10 +945,20 @@ __all__ = [
     "SendTransacSms",
     "SendTransacSmsTag",
     "SendTransacSmsType",
+    "SmsActivity",
+    "SmsActivityCondition",
+    "SortOrder",
+    "SubscriptionStatus",
+    "SubscriptionStatusCondition",
+    "TagFilter",
     "Task",
     "TaskReminder",
     "TaskReminderTypesItem",
     "TaskReminderUnit",
+    "TextFilter",
+    "TextPresenceFilter",
+    "TextValueFilter",
+    "TextValueOperator",
     "Tier",
     "TierAccessConditionsItem",
     "TierGroup",
@@ -555,6 +971,8 @@ __all__ = [
     "TierGroupUpgradeScheduleDurationUnit",
     "TierGroupUpgradeStrategy",
     "TierTierRewardsItem",
+    "TimeUnit",
+    "TodayTimeframe",
     "Transaction",
     "TransactionStatus",
     "TransactionTransactionType",
@@ -566,7 +984,10 @@ __all__ = [
     "VariablesItems",
     "WalletPassInstallUrl",
     "WalletPassRedeemResponse",
+    "WhatsappActivity",
+    "WhatsappActivityCondition",
     "WhatsappCampStats",
     "WishlistContactIdentifiers",
     "WishlistItem",
+    "YesterdayTimeframe",
 ]
