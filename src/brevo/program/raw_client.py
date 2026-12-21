@@ -18,7 +18,6 @@ from ..errors.internal_server_error import InternalServerError
 from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
-from ..types.error_model import ErrorModel
 from ..types.loyalty_program import LoyaltyProgram
 from .types.get_lp_list_request_sort import GetLpListRequestSort
 from .types.get_lp_list_request_sort_field import GetLpListRequestSortField
@@ -139,9 +138,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -262,9 +261,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -360,9 +359,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -493,9 +492,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -583,9 +582,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -716,9 +715,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -839,9 +838,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -943,9 +942,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1033,9 +1032,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1166,9 +1165,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1273,9 +1272,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1411,9 +1410,9 @@ class RawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1546,9 +1545,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1669,9 +1668,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1767,9 +1766,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1900,9 +1899,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1990,9 +1989,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2123,9 +2122,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2246,9 +2245,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2350,9 +2349,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2440,9 +2439,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2573,9 +2572,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2680,9 +2679,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2818,9 +2817,9 @@ class AsyncRawProgramClient:
                 raise UnprocessableEntityError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

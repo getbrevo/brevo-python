@@ -17,7 +17,6 @@ from ..errors.not_found_error import NotFoundError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..types.consent_group import ConsentGroup
 from ..types.consent_groups_list_response import ConsentGroupsListResponse
-from ..types.error_model import ErrorModel
 from .types.create_consent_group_request_signup_mode import CreateConsentGroupRequestSignupMode
 from .types.get_consent_groups_request_signup_mode import GetConsentGroupsRequestSignupMode
 from .types.update_consent_group_request_signup_mode import UpdateConsentGroupRequestSignupMode
@@ -119,9 +118,9 @@ class RawConsentGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -592,9 +591,9 @@ class AsyncRawConsentGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        ErrorModel,
+                        typing.Any,
                         construct_type(
-                            type_=ErrorModel,  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
